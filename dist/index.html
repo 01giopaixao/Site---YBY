@@ -1,0 +1,980 @@
+<title>YBY Soluções Sustentáveis · Logística reversa inteligente de EPIs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* painel de indicadores */
+.pfiltros{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-end;margin-bottom:22px}
+.pfiltro{display:grid;gap:6px;font-weight:600;font-size:.85rem;color:var(--argila)}
+.pfiltro select{padding:10px 14px;border-radius:10px;border:1px solid var(--areia);font:inherit;font-size:.95rem;font-weight:500;color:var(--texto);background:var(--branco);min-width:260px}
+.pseg{display:inline-flex;background:var(--branco);border:1px solid var(--areia);border-radius:999px;padding:3px}
+.pseg button{border:0;background:none;font:inherit;font-size:.92rem;font-weight:500;color:var(--texto);padding:8px 14px;border-radius:999px;cursor:pointer}
+.pseg button[aria-pressed="true"]{background:var(--cafe);color:var(--branco)}
+.pseg button:focus-visible,.pbar:focus-visible,.plimpar:focus-visible,.ptabela summary:focus-visible{outline:3px solid var(--caramelo);outline-offset:2px}
+.plimpar{border:0;background:none;font:inherit;font-size:.9rem;color:var(--cafe);text-decoration:underline;cursor:pointer;padding:10px 4px}
+
+.ptiles{display:grid;grid-template-columns:1.25fr repeat(4,1fr);gap:16px;margin-bottom:20px}
+.ptile{background:var(--branco);border-radius:var(--raio);box-shadow:var(--sombra);padding:18px 18px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.ptile--hero{background:var(--cafe);color:var(--creme)}
+.ptile__rot{font-size:.88rem;font-weight:600}
+.ptile__rot small{display:block;font-weight:400;font-size:.78rem;color:var(--argila)}
+.ptile--hero .ptile__rot small{color:var(--areia)}
+.ptile__val{font-family:Sora,Inter,sans-serif;font-size:2rem;font-weight:700;color:var(--cafe);line-height:1.1}
+.ptile--hero .ptile__val{font-size:2.8rem;color:var(--branco)}
+.ptile__sub{font-size:.8rem;color:var(--texto);opacity:.85;flex:1}
+.ptile--hero .ptile__sub{color:var(--areia);opacity:1}
+.pdelta{font-weight:600}
+.pdelta b{font-size:.7rem}
+.pdelta--bom{color:#2F6B46}
+.pdelta--ruim{color:#A3261C}
+.pspark{width:100%;height:32px;margin-top:4px}
+.ptile--hero .pspark polyline:first-child{stroke:rgba(238,232,220,.3)}
+.ptile--hero .pspark polyline:nth-child(2){stroke:var(--caramelo)}
+.ptile--hero .pspark circle{fill:var(--caramelo);stroke:var(--cafe)}
+
+.pgrid{display:grid;grid-template-columns:1.55fr 1fr;gap:20px;margin-bottom:20px}
+.pcard{background:var(--branco);border-radius:var(--raio);box-shadow:var(--sombra);padding:22px;min-width:0}
+.pcard header{margin-bottom:12px}
+.pcard header h3{margin:0;color:var(--cafe)}
+.pcard header p{font-size:.85rem;color:var(--argila)}
+.plegenda{display:flex;gap:18px;font-size:.85rem;margin-bottom:6px}
+.plegenda span{display:inline-flex;align-items:center;gap:6px}
+.plegenda i{width:14px;height:3px;border-radius:2px}
+.pchart svg{display:block;max-width:100%;height:auto;touch-action:pan-y}
+.pax{font-size:11px;fill:#7A6556;font-variant-numeric:tabular-nums}
+.pfim{font-size:12px;fill:var(--texto);font-weight:600}
+.pfim--v{font-weight:400;fill:#7A6556}
+.ptabela{margin-top:10px;font-size:.85rem}
+.ptabela summary{cursor:pointer;color:var(--cafe);font-weight:600}
+.ptabela table,.ptab{width:100%;border-collapse:collapse;margin-top:10px;font-variant-numeric:tabular-nums}
+.ptabela th,.ptabela td,.ptab th,.ptab td{padding:7px 8px;border-bottom:1px solid var(--creme);text-align:left}
+.ptabela th,.ptab th{font-size:.78rem;color:var(--argila);font-weight:600}
+.ptabela tr.fora{opacity:.45}
+
+.pbarras{display:grid;gap:4px}
+.pbar{display:grid;grid-template-columns:minmax(0,178px) 1fr 44px;align-items:center;gap:10px;border:0;background:none;font:inherit;font-size:.86rem;color:var(--texto);text-align:left;padding:7px 6px;border-radius:8px;cursor:pointer;transition:opacity .2s,background .2s}
+.pbar:hover{background:var(--creme)}
+.pbar__nome{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbar__trilho{height:16px;position:relative}
+.pbar__trilho i{position:absolute;left:0;top:0;bottom:0;background:#3A8A5C;border-radius:0 4px 4px 0;transition:width .5s ease}
+.pbar__val{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.pbar--apagada{opacity:.4}
+.pbar--ativa{background:var(--creme)}
+.pbar--ativa .pbar__nome{font-weight:700}
+
+.palertas .ptab td{font-size:.88rem}
+.pstatus{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.82rem;white-space:nowrap}
+.pstatus b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;color:#fff;font-size:.7rem}
+.pstatus--crit{color:#A3261C}.pstatus--crit b{background:#A3261C}
+.pstatus--aten{color:#8A5A00}.pstatus--aten b{background:#B07A10}
+.pvazio{color:var(--argila);padding:10px 0}
+
+.ptip{position:fixed;z-index:50;pointer-events:none;background:var(--texto);color:var(--creme);border-radius:10px;padding:10px 12px;font-size:.82rem;display:grid;gap:4px;min-width:170px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.ptip span{display:flex;align-items:center;gap:6px}
+.ptip i{width:9px;height:9px;border-radius:50%;box-shadow:0 0 0 2px var(--texto)}
+.ptip em{font-style:normal;margin-left:auto;padding-left:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.ptip__rod{opacity:.75;font-size:.76rem;margin-top:2px}
+
+@media (max-width:1100px){.ptiles{grid-template-columns:repeat(3,1fr)}.ptile--hero{grid-column:span 3}}
+@media (max-width:900px){
+  .pgrid{grid-template-columns:1fr}
+  .ptiles{grid-template-columns:repeat(2,1fr)}.ptile--hero{grid-column:span 2}
+  .pfiltro select{min-width:0;width:100%}.pfiltros>label{flex:1 1 100%}
+  .pseg{flex-wrap:wrap}
+}
+@media (max-width:600px){
+  .pbar{grid-template-columns:minmax(0,128px) 1fr 40px}
+  .ptab thead{display:none}
+  .ptab tr{display:grid;gap:4px;padding:12px 0;border-bottom:1px solid var(--creme)}
+  .ptab td{display:grid;grid-template-columns:64px 1fr;gap:8px;border:0;padding:0}
+  .ptab td::before{content:attr(data-r);font-size:.76rem;font-weight:600;color:var(--argila)}
+}
+
+/* YBY v2. Estrutura inspirada em sites de institutos climáticos: blocos de cor cheia em sequência
+   (topo escuro, faixa clara em duas colunas, faixa em degradê, cards coloridos, grade de "capas",
+   faixa de selos, chamada final emendada no rodapé). Cores: paleta oficial da YBY. */
+:root{
+  /* paleta YBY */
+  --cafe:#604638; --argila:#96745B; --caramelo:#C2A17B; --areia:#D8C7A8; --creme:#EEE8DC;
+  --verde:#5E7A3E; --texto:#3B2C23; --branco:#FFFDF8;
+  /* derivados */
+  --escuro:#3B2C23; --verde-esc:#4A6230; --linha:rgba(238,232,220,.18);
+  /* tipografia */
+  --f-titulo:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --f-texto:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --raio:16px; --sombra:0 10px 30px rgba(59,44,35,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--f-texto);color:var(--texto);background:var(--escuro);line-height:1.55}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.container{width:min(1200px,100%);margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+h1,h2,h3{text-wrap:balance}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--caramelo);outline-offset:3px}
+
+/* botões em pílula, caixa-alta condensada */
+.pill{display:inline-block;font-family:var(--f-titulo);font-weight:700;text-transform:uppercase;letter-spacing:.02em;font-size:1.05rem;line-height:1;padding:15px 28px;border-radius:999px;border:2px solid transparent;cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.pill:hover{transform:translateY(-2px)}
+.pill--claro{background:var(--branco);color:var(--escuro)}
+.pill--claro:hover{background:var(--areia)}
+.pill--contorno{border-color:var(--creme);color:var(--creme);background:transparent}
+.pill--contorno:hover{background:var(--creme);color:var(--escuro)}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:rgba(59,44,35,.94);backdrop-filter:blur(8px)}
+.nav__in{display:flex;align-items:center;justify-content:space-between;height:84px}
+.nav__logo img{height:58px;width:auto}
+.nav__links{display:flex;gap:24px;align-items:center}
+.nav__links a:not(.pill){font-family:var(--f-titulo);font-weight:700;text-transform:uppercase;font-size:1.12rem;letter-spacing:.02em;color:var(--creme);padding:4px 0;border-bottom:2px solid transparent}
+.nav__links a:not(.pill):hover{border-color:var(--caramelo)}
+.nav__links .pill{padding:13px 22px;font-size:1rem}
+.nav__toggle{display:none;background:none;border:0;font-size:1.8rem;color:var(--creme);cursor:pointer}
+
+/* 1. hero */
+.hero{background:var(--escuro);color:var(--creme);padding:0 0 44px;margin-top:-84px;padding-top:calc(84px + clamp(56px,9vh,120px))}
+.hero__in{text-align:center;display:flex;flex-direction:column;align-items:center}
+.hero__tag{font-family:var(--f-titulo);font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--caramelo);font-size:1.05rem;margin-bottom:18px}
+.hero h1{font-family:var(--f-titulo);font-weight:800;text-transform:uppercase;font-size:clamp(3rem,7vw,6.2rem);line-height:.92;letter-spacing:-.005em;max-width:17ch;color:var(--branco)}
+.hero__sub{font-family:var(--f-titulo);font-weight:600;text-transform:uppercase;font-size:clamp(1.1rem,1.9vw,1.45rem);line-height:1.2;letter-spacing:.01em;max-width:46ch;margin-top:22px;color:var(--areia)}
+.hero__cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:34px}
+.hero__kpis{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(48px,7vh,90px);border-top:1px solid var(--linha)}
+.hero__kpis div{display:flex;align-items:center;gap:16px;padding:26px 18px 0}
+.hero__kpis div+div{border-left:1px solid var(--linha)}
+.hero__kpis strong{font-family:var(--f-titulo);font-weight:800;font-size:3.1rem;line-height:1;color:var(--branco);white-space:nowrap}
+.hero__kpis span{font-size:.95rem;line-height:1.3}
+.hero__kpis small{display:block;color:var(--caramelo);font-size:.8rem;margin-top:2px}
+
+/* seções */
+.sec{padding:clamp(72px,10vw,120px) 0}
+.sec--clara{background:var(--branco)}
+.sec--escura{background:var(--escuro);color:var(--creme)}
+.sec--colada{padding-top:40px}
+.sec--verde{background:var(--verde);color:var(--branco)}
+.titulo{font-family:var(--f-titulo);font-weight:800;text-transform:uppercase;font-size:clamp(2.2rem,4.4vw,3.4rem);line-height:.98;margin-bottom:18px}
+.titulo--escuro{color:var(--cafe)}
+.titulo--suave{color:var(--caramelo);text-align:center}
+.titulo--claro{color:var(--branco)}
+.titulo--centro{text-align:center}
+.texto{font-size:1.08rem;max-width:62ch}
+.texto--centro{text-align:center;margin:0 auto 48px;color:var(--areia)}
+.centro{text-align:center;margin-top:44px}
+.nota{margin-top:30px;text-align:center;font-size:.95rem;color:var(--argila)}
+
+/* 2. problema: duas colunas + círculo */
+.duas{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,6vw,80px);align-items:center}
+.fatos{list-style:none;margin-top:30px;display:grid;gap:18px}
+.fatos li{display:grid;grid-template-columns:150px 1fr;gap:4px 18px;padding-top:18px;border-top:1px solid var(--areia)}
+.fatos b{font-family:var(--f-titulo);font-weight:800;text-transform:uppercase;font-size:1.9rem;line-height:1;color:var(--argila);grid-row:span 2}
+.fatos small{color:var(--argila);font-size:.78rem}
+.orbita{position:relative;max-width:460px;width:100%;justify-self:center;aspect-ratio:1}
+.orbita__svg{width:100%;height:100%}
+.orbita__selo{position:absolute;right:2%;top:10%;background:var(--verde);color:var(--branco);border-radius:999px;width:96px;height:96px;display:grid;place-content:center;text-align:center;font-size:.78rem;line-height:1.1;box-shadow:var(--sombra)}
+.orbita__selo b{font-family:var(--f-titulo);font-size:1.7rem;font-weight:800}
+.cf{position:absolute;display:block;animation:flutua 7s ease-in-out infinite}
+.cf1{width:14px;height:14px;background:var(--verde);left:4%;top:16%}
+.cf2{width:10px;height:10px;border-radius:50%;background:var(--argila);left:12%;top:4%;animation-delay:-2s}
+.cf3{width:18px;height:18px;background:var(--caramelo);right:-2%;top:54%;animation-delay:-4s}
+.cf4{width:8px;height:8px;border-radius:50%;background:var(--cafe);right:6%;bottom:8%;animation-delay:-1s}
+.cf5{width:12px;height:12px;border-radius:50%;background:var(--verde);left:-3%;bottom:30%;animation-delay:-3s}
+.cf6{width:9px;height:9px;background:var(--cafe);left:22%;bottom:-1%;animation-delay:-5s}
+.cf7{width:16px;height:16px;border-radius:50%;background:var(--caramelo);right:24%;top:-2%;animation-delay:-6s}
+.cf8{width:7px;height:7px;background:var(--argila);right:-4%;top:30%;animation-delay:-2.5s}
+@keyframes flutua{0%,100%{transform:translate(0,0)}50%{transform:translate(4px,-10px)}}
+
+/* 3. faixa em degradê (desemboca no escuro da seção seguinte) */
+.faixa{background:linear-gradient(180deg,#A9835F 0%,#7E5D48 45%,var(--escuro) 100%);color:var(--branco);padding:clamp(80px,11vw,140px) 0 clamp(24px,4vw,48px)}
+.faixa__in{text-align:center;display:flex;flex-direction:column;align-items:center;gap:26px}
+.faixa__simbolo{width:120px;filter:brightness(0) invert(1);opacity:.92}
+.faixa__frase{font-family:var(--f-titulo);font-weight:800;text-transform:uppercase;font-size:clamp(1.6rem,3.2vw,2.5rem);line-height:1.08;max-width:30ch}
+.faixa__frase em{font-style:italic}
+
+/* 4. etapas: cards coloridos com ícone */
+.etapas{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.etapa{position:relative;border-radius:14px;padding:24px 20px 92px;color:var(--branco);overflow:hidden;min-height:250px;transition:transform .25s}
+.etapa:hover{transform:translateY(-6px)}
+.etapa--1{background:var(--verde)}
+.etapa--2{background:#8A6446}
+.etapa--3{background:var(--verde-esc)}
+.etapa--4{background:var(--cafe)}
+.etapa--5{background:#A47A50}
+.etapa__n{font-family:var(--f-titulo);font-weight:800;font-size:1rem;letter-spacing:.06em;opacity:.8}
+.etapa h3{font-family:var(--f-titulo);font-weight:800;text-transform:uppercase;font-size:1.9rem;line-height:1;margin:6px 0 10px}
+.etapa p{font-size:.92rem;line-height:1.45}
+.etapa__ico{position:absolute;right:-6px;bottom:-6px;width:96px;height:96px;fill:none;stroke:rgba(255,253,248,.55);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.etapa::before{content:"";position:absolute;right:-50px;bottom:-50px;width:170px;height:170px;border-radius:50%;border:1px solid rgba(255,253,248,.18);box-shadow:0 0 0 22px rgba(255,253,248,.05)}
+
+/* 5. dados: grade de capas */
+.capas{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:40px}
+.capa div{aspect-ratio:4/3;border-radius:12px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.capa div::after{content:"";position:absolute;right:-30%;bottom:-45%;width:85%;aspect-ratio:1;border-radius:50%;background:rgba(255,253,248,.1)}
+.capa strong{font-family:var(--f-titulo);font-weight:800;font-size:clamp(2.6rem,4.6vw,3.8rem);line-height:1;color:var(--branco)}
+.capa span{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,253,248,.8);order:-1}
+.capa figcaption{font-weight:600;font-size:.95rem;margin-top:12px}
+.capa--a div{background:var(--cafe)}
+.capa--b div{background:#8A6446}
+.capa--c div{background:var(--verde)}
+.capa--d div{background:#A47A50}
+.dados2{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;align-items:start}
+.grafico{background:var(--branco);color:var(--texto);border-radius:var(--raio);padding:18px}
+.grafico figcaption{margin-top:12px;font-size:.95rem}
+.cenarios{background:rgba(255,253,248,.06);border:1px solid var(--linha);border-radius:var(--raio);padding:26px}
+.cenarios h3{font-family:var(--f-titulo);font-weight:800;text-transform:uppercase;font-size:1.6rem;margin-bottom:20px;color:var(--branco)}
+.barra{display:grid;grid-template-columns:110px 1fr 64px;align-items:center;gap:10px;margin-bottom:14px;font-size:.95rem}
+.barra i{height:16px;border-radius:99px;background:rgba(255,253,248,.12);position:relative;overflow:hidden}
+.barra i::after{content:"";position:absolute;inset:0;width:0;background:var(--caramelo);border-radius:99px;transition:width 1.4s ease}
+.barra--destaque i::after{background:#8FB06A}
+.cenarios.on .barra i::after{width:var(--v)}
+.barra em{font-style:normal;font-family:var(--f-titulo);font-weight:800;font-size:1.25rem;color:var(--branco)}
+.cenarios p{margin-top:12px;font-size:.92rem;color:var(--areia)}
+/* card por setor (mesmo visual dos cenários) */
+.slegenda{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.85rem;color:var(--areia);margin:-6px 0 16px}
+.slegenda span{display:inline-flex;align-items:center;gap:7px}
+.slegenda i{width:12px;height:12px;border-radius:3px}
+.s-el{background:#7DAE58}
+.s-ct{background:#C2574A}
+.sbarra{display:grid;grid-template-columns:minmax(0,170px) 1fr 48px;align-items:center;gap:10px;margin-bottom:12px;font-size:.92rem}
+.sbarra__nome{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbarra__trilho{height:16px;border-radius:99px;background:rgba(255,253,248,.12);display:flex;gap:2px;overflow:hidden}
+.sbarra__trilho i{height:100%;width:0;transition:width 1.4s ease}
+.setores.on .sbarra__trilho i{width:var(--w)}
+.sbarra em{font-style:normal;font-family:var(--f-titulo);font-weight:800;font-size:1.25rem;color:var(--branco);text-align:right}
+.setores p b{color:var(--branco)}
+.print .sbarra__trilho i{transition:none}
+
+/* 6. IA */
+.ia3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:20px}
+.ia{border-top:4px solid var(--verde);padding-top:22px}
+.ia__n{display:block;font-family:var(--f-titulo);font-weight:800;font-size:clamp(3rem,5vw,4.2rem);line-height:1;color:var(--cafe);margin-bottom:10px}
+.ia h3{font-family:var(--f-titulo);font-weight:800;text-transform:uppercase;font-size:1.5rem;color:var(--verde);margin-bottom:6px}
+
+/* 7. impacto */
+.esg{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:20px}
+.esg article{text-align:center}
+.esg__l{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;border:2px solid rgba(255,253,248,.6);font-family:var(--f-titulo);font-weight:800;font-size:2rem;margin-bottom:12px}
+.esg h3{font-family:var(--f-titulo);font-weight:800;text-transform:uppercase;font-size:1.6rem;margin-bottom:6px}
+.esg p{max-width:32ch;margin:0 auto;color:rgba(255,253,248,.9)}
+.ods{display:flex;gap:22px;justify-content:center;margin-top:56px;padding-top:44px;border-top:1px solid rgba(255,253,248,.25)}
+.ods img{width:120px;border-radius:8px;transition:transform .25s}
+.ods img:hover{transform:scale(1.06)}
+
+/* 8. painel: herda ../site/painel.css e ganha a linguagem do v2
+   (fundo escuro, KPIs em cards coloridos, filtros em pílula, gráficos em cards claros) */
+.painel .texto--centro{margin-bottom:18px}
+.pchips{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:40px}
+.pchips li{border:1px solid var(--linha);border-radius:999px;padding:6px 16px;font-size:.88rem;color:var(--areia)}
+.pchips b{font-family:var(--f-titulo);font-weight:800;font-size:1.15rem;color:var(--branco);margin-right:2px}
+
+/* filtros */
+.painel .pfiltros{justify-content:center;background:rgba(255,253,248,.05);border:1px solid var(--linha);border-radius:999px;padding:12px 20px;width:fit-content;max-width:100%;margin:0 auto 28px;align-items:center}
+.painel .pfiltro{grid-auto-flow:column;align-items:center;gap:12px;font-family:var(--f-titulo);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.95rem;color:var(--caramelo)}
+.painel .pfiltro select{min-width:240px;border-radius:999px;border:0;padding:10px 16px;background:var(--branco);font-family:var(--f-texto);font-weight:500;text-transform:none;letter-spacing:0;font-size:.95rem}
+.painel .pseg{background:transparent;border:1px solid rgba(238,232,220,.35)}
+.painel .pseg button{color:var(--creme);font-family:var(--f-titulo);font-weight:700;text-transform:uppercase;letter-spacing:.03em;font-size:1rem;padding:8px 15px}
+.painel .pseg button[aria-pressed="true"]{background:var(--creme);color:var(--escuro)}
+.painel .plimpar{color:var(--caramelo)}
+
+/* KPIs como "capas" coloridas */
+.painel .ptiles{gap:14px;margin-bottom:16px}
+.painel .ptile{box-shadow:none;color:var(--branco);border-radius:14px;padding:20px 18px 14px;position:relative;overflow:hidden}
+.painel .ptile::after{content:"";position:absolute;right:-28%;top:-40%;width:70%;aspect-ratio:1;border-radius:50%;background:rgba(255,253,248,.08);pointer-events:none}
+.painel .ptile:nth-child(1){background:var(--verde)}
+.painel .ptile:nth-child(2){background:var(--cafe)}
+.painel .ptile:nth-child(3){background:#8A6446}
+.painel .ptile:nth-child(4){background:var(--verde-esc)}
+.painel .ptile:nth-child(5){background:#A47A50}
+.painel .ptile__rot{font-family:var(--f-titulo);font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:1rem}
+.painel .ptile__rot small,.painel .ptile--hero .ptile__rot small{font-family:var(--f-texto);text-transform:none;letter-spacing:0;color:rgba(255,253,248,.75)}
+.painel .ptile__val{font-family:var(--f-titulo);font-weight:800;font-size:3rem;line-height:1;color:var(--branco)}
+.painel .ptile--hero .ptile__val{font-size:4.2rem}
+.painel .ptile__sub,.painel .ptile--hero .ptile__sub{color:rgba(255,253,248,.88);opacity:1}
+.painel .pdelta{display:inline-flex;align-items:center;gap:5px;border-radius:8px;padding:4px 9px;font-size:.76rem;line-height:1.25}
+.painel .pdelta--bom{background:#DCEBC8;color:#2F4A1E}
+.painel .pdelta--ruim{background:#F6D3CC;color:#7A1E14}
+.painel .pspark polyline:first-child{stroke:rgba(255,253,248,.28)}
+.painel .pspark polyline:nth-child(2){stroke:var(--branco)}
+.painel .pspark circle{fill:var(--branco);stroke:rgba(0,0,0,.18)}
+
+/* gráficos e tabela em cards claros */
+.pref{display:block;font-size:.78rem;color:var(--argila);margin-top:2px}
+.pnota{margin-top:12px;font-size:.8rem;color:var(--argila)}
+.painel .pgrid{gap:16px;margin-bottom:16px}
+.painel .pcard{border-radius:14px;box-shadow:none;color:var(--texto)}
+.pcard header h3{font-family:var(--f-titulo);font-weight:800;text-transform:uppercase;font-size:1.5rem;letter-spacing:.01em;line-height:1.05}
+.painel .pbar__trilho i{border-radius:0 4px 4px 0}
+.painel .ptabela tr.fora{opacity:.4}
+
+/* 9. chamada final + rodapé em degradê contínuo */
+.final{background:linear-gradient(180deg,var(--cafe) 0%,var(--escuro) 100%);color:var(--branco);padding:clamp(80px,10vw,130px) 0 70px}
+.final__in{text-align:center;display:flex;flex-direction:column;align-items:center}
+.final__titulo{font-family:var(--f-titulo);font-weight:800;text-transform:uppercase;font-size:clamp(2.6rem,6vw,4.8rem);line-height:.95;max-width:16ch}
+.final__texto{margin:18px 0 36px;font-size:1.1rem;max-width:52ch;color:var(--areia)}
+.form{width:100%;max-width:900px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:left;background:rgba(255,253,248,.08);border:1px solid var(--linha);border-radius:20px;padding:22px}
+.form label{display:grid;gap:6px;font-weight:600;font-size:.85rem;color:var(--areia)}
+.form input,.form select{padding:12px 14px;border-radius:10px;border:1px solid transparent;font:inherit;font-size:.95rem;background:var(--branco);color:var(--texto);min-width:0}
+.form .pill{grid-column:1/-1;justify-self:center;margin-top:6px}
+.form__ok{grid-column:1/-1;text-align:center;color:#CFE3B5;font-weight:600}
+.rodape{background:var(--escuro);color:var(--areia);padding:10px 0 40px}
+.rodape__in{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center;border-top:1px solid var(--linha);padding-top:34px}
+.rodape__logo{height:82px;width:auto}
+.rodape__lema{font-family:var(--f-titulo);font-weight:700;text-transform:uppercase;font-size:1.3rem;color:var(--branco)}
+.rodape .mini{font-size:.8rem;margin-top:8px;color:var(--areia)}
+
+/* LP em fases: a próxima parte aparece só espiada (desfocada) até o clique */
+.fase{display:none}
+.fase.aberta{display:block}
+.fase.espiar{display:block;position:relative;max-height:340px;overflow:hidden;pointer-events:none;user-select:none;filter:blur(3.5px) saturate(.85);opacity:.8;-webkit-mask-image:linear-gradient(#000 35%,transparent 100%);mask-image:linear-gradient(#000 35%,transparent 100%)}
+.fase.espiar>section:first-child{padding-top:24px}
+.fase.chegando{animation:chegar .8s ease}
+@keyframes chegar{from{opacity:.35;filter:blur(6px)}to{opacity:1;filter:none}}
+.pill--abrir{display:inline-flex;align-items:center;gap:10px}
+.seta{display:inline-block;animation:quica 1.6s ease-in-out infinite}
+@keyframes quica{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.dica{margin-top:14px;font-size:.95rem;color:var(--areia)}
+.faixa .dica{margin-top:-8px;color:rgba(255,253,248,.85)}
+
+/* animação de entrada (parte de um estado visível) */
+.reveal{transform:translateY(22px);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.on{transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{transform:none;transition:none}.barra i::after,.sbarra__trilho i{transition:none}.cf,.seta,.fase.chegando{animation:none}}
+.print .reveal,.print .barra i::after{transition:none}
+.print .cf{animation:none}
+
+/* telas médias */
+@media (max-width:1100px){
+  .etapas{grid-template-columns:repeat(3,1fr)}
+  .capas{grid-template-columns:repeat(2,1fr)}
+  .nav__links{gap:18px}
+}
+/* celular */
+@media (max-width:900px){
+  .nav__toggle{display:block}
+  .nav__links{position:absolute;top:84px;left:0;right:0;background:var(--escuro);flex-direction:column;align-items:flex-start;padding:20px max(24px,env(safe-area-inset-left,0px));gap:16px;display:none;border-bottom:1px solid var(--linha)}
+  .nav__links.aberto{display:flex}
+  .hero__kpis{grid-template-columns:1fr}
+  .hero__kpis div+div{border-left:0;border-top:1px solid var(--linha)}
+  .hero__kpis div{padding:18px 0}
+  .duas,.dados2,.ia3,.esg{grid-template-columns:1fr}
+  .orbita{max-width:340px}
+  .etapas{grid-template-columns:1fr 1fr}
+  .form{grid-template-columns:1fr 1fr}
+  .rodape__in{grid-template-columns:1fr}
+  .painel .pfiltros{border-radius:18px;width:100%;justify-content:flex-start}
+  .painel .pfiltro{grid-auto-flow:row;gap:6px;width:100%}
+  .painel .pfiltro select{min-width:0;width:100%}
+  .sbarra{grid-template-columns:minmax(0,120px) 1fr 44px}
+  .painel .pseg{display:flex;flex-wrap:nowrap;width:100%}
+  .painel .pseg button{flex:1;padding:8px 4px;font-size:.92rem;white-space:nowrap}
+  .painel .ptile--hero .ptile__val{font-size:3.4rem}
+}
+@media (max-width:560px){
+  .etapas,.form{grid-template-columns:1fr}
+  .capas{gap:12px}
+  .capa div{aspect-ratio:1;padding:14px}
+  .capa strong{font-size:2.3rem}
+  .fatos li{grid-template-columns:1fr}
+  .fatos b{grid-row:auto}
+  .ods img{width:88px}
+}
+
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:11;background:var(--escuro)}
+</style>
+
+
+<header class="nav" id="topo">
+  <div class="container nav__in">
+    <a href="#inicio" class="nav__logo"><img src="img/yby-logo-claro.png" alt="YBY Soluções Sustentáveis"></a>
+    <button class="nav__toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav class="nav__links">
+      <a href="#problema">Problema</a>
+      <a href="#solucao">Solução</a>
+      <a href="#dados">Dados</a>
+      <a href="#painel">Painel</a>
+      <a href="#contato" class="pill pill--claro">Quero um ponto de coleta</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- 1. HERO: frase grande, centralizada -->
+  <section class="hero" id="inicio">
+    <div class="container hero__in">
+      <span class="hero__tag reveal">Logística reversa inteligente de EPIs</span>
+      <h1 class="reveal">Macacão usado não precisa virar aterro.</h1>
+      <p class="hero__sub reveal">A YBY organiza a coleta, a triagem e a reciclagem de EPIs descartáveis nas indústrias, com cada lote rastreado e medido por dados e IA.</p>
+      <div class="hero__cta reveal">
+        <a href="#contato" class="pill pill--claro">Quero um ponto de coleta</a>
+        <a href="#dados" class="pill pill--contorno">Ver os dados</a>
+      </div>
+    </div>
+    <div class="container">
+      <div class="hero__kpis reveal">
+        <div><strong data-count="11.6" data-dec="1" data-suf=" t">0</strong><span>por ano fora do aterro</span></div>
+        <div><strong data-count="64" data-suf=" mil">0</strong><span>macacões reciclados por ano</span></div>
+        <div><strong data-count="99.3" data-dec="1" data-suf="%">0</strong><span>dos lotes rastreados<small>144 lotes em 12 meses</small></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PROBLEMA: texto à esquerda, círculo gráfico à direita -->
+  <section class="sec sec--clara" id="problema">
+    <div class="container duas">
+      <div class="reveal">
+        <h2 class="titulo titulo--escuro">O problema</h2>
+        <p class="texto">Indústrias de vários setores usam milhares de macacões de proteção descartáveis por mês. Depois do uso, quase todos viram lixo.</p>
+        <ul class="fatos">
+          <li><b>180 g</b><span>pesa, em média, um macacão descartável. Somados, viram toneladas por mês em uma única fábrica.</span><small>Fonte: fichas técnicas de fabricantes</small></li>
+          <li><b>Nenhum programa</b><span>de reciclagem para esses macacões no Brasil. Lá fora, ele já existe.</span><small>Fonte: levantamento do grupo</small></li>
+          <li><b>Contaminado</b><span>não pode ser reciclado. Sem separar na origem, tudo vai junto para o aterro ou para a incineração.</span><small>Fonte: ABNT NBR 10004</small></li>
+        </ul>
+      </div>
+      <div class="orbita reveal" aria-hidden="true">
+        <svg viewBox="0 0 400 400" class="orbita__svg">
+          <circle cx="200" cy="200" r="186" fill="#D8C7A8"/>
+          <circle cx="200" cy="200" r="186" fill="none" stroke="#C2A17B" stroke-width="2" stroke-dasharray="2 9"/>
+          <circle cx="200" cy="200" r="150" fill="#C2A17B"/>
+          <circle cx="200" cy="200" r="132" fill="none" stroke="#EEE8DC" stroke-width="1.5" stroke-dasharray="40 14" opacity=".7"/>
+          <circle cx="200" cy="200" r="112" fill="#96745B"/>
+          <circle cx="200" cy="200" r="78" fill="#604638"/>
+          <g transform="translate(152 116) scale(.8)">
+            <path fill="#FFFDF8" d="M60 8c-12 0-20 9-20 20v6l-14 6c-6 3-9 8-10 14l-6 40c-1 5 3 8 8 8c4 0 6-3 7-6l6-32v76c0 5 4 9 9 9h8c4 0 7-3 7-7v-48h10v48c0 4 3 7 7 7h8c5 0 9-4 9-9v-76l6 32c1 3 3 6 7 6c5 0 9-3 8-8l-6-40c-1-6-4-11-10-14l-14-6v-6c0-11-8-20-20-20z"/>
+            <ellipse cx="60" cy="29" rx="9" ry="10" fill="#604638"/>
+            <path d="M60 44V94" stroke="#C2A17B" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <span class="orbita__selo"><b>180 g</b>por macacão</span>
+        <i class="cf cf1"></i><i class="cf cf2"></i><i class="cf cf3"></i><i class="cf cf4"></i><i class="cf cf5"></i><i class="cf cf6"></i><i class="cf cf7"></i><i class="cf cf8"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. FAIXA EM DEGRADÊ: a proposta em uma frase -->
+  <section class="faixa" id="proposta">
+    <div class="container faixa__in reveal">
+      <img src="img/yby-simbolo.png" alt="" class="faixa__simbolo">
+      <p class="faixa__frase">Cada macacão descartado vira dado: coletado, triado, reciclado e rastreado do gerador ao destino.</p>
+      <p class="faixa__frase">O macacão limpo volta como <em>matéria-prima</em>. O contaminado vai para tratamento licenciado.</p>
+      <a href="#solucao" class="pill pill--claro pill--abrir">Como funciona <span class="seta" aria-hidden="true">↓</span></a>
+      <p class="dica">Do coletor na fábrica ao certificado de destino, em 5 etapas.</p>
+    </div>
+  </section>
+
+  <!-- FASE 1: abre no botão "Como funciona" (etapas.js) -->
+  <div class="fase" id="fase-1">
+  <!-- 4. SOLUÇÃO: cards coloridos, um por etapa -->
+  <section class="sec sec--escura" id="solucao">
+    <div class="container">
+      <h2 class="titulo titulo--suave reveal">Como funciona</h2>
+      <p class="texto texto--centro reveal">Cinco etapas, da fábrica ao destino final, com cada lote registrado.</p>
+      <ol class="etapas">
+        <li class="etapa etapa--1 reveal"><span class="etapa__n">1</span><h3>Coleta</h3><p>Coletores identificados nas unidades e treinamento para o descarte certo.</p>
+          <svg viewBox="0 0 48 48" class="etapa__ico" aria-hidden="true"><path d="M9 14h30M19 14V9h10v5M13 14l2.5 26h17L35 14M21 20v14M27 20v14"/></svg></li>
+        <li class="etapa etapa--2 reveal"><span class="etapa__n">2</span><h3>Triagem</h3><p>Separação entre peça limpa, que pode ser reciclada, e peça contaminada.</p>
+          <svg viewBox="0 0 48 48" class="etapa__ico" aria-hidden="true"><path d="M8 10h32L28 24v12l-8 4V24z"/></svg></li>
+        <li class="etapa etapa--3 reveal"><span class="etapa__n">3</span><h3>Destino</h3><p>Limpa vira palete e madeira plástica. Contaminada vai para tratamento licenciado.</p>
+          <svg viewBox="0 0 48 48" class="etapa__ico" aria-hidden="true"><path d="M38 24a14 14 0 1 1-4.1-9.9"/><path d="M35 7v8h-8"/></svg></li>
+        <li class="etapa etapa--4 reveal"><span class="etapa__n">4</span><h3>Rastreio</h3><p>Cada lote registrado com MTR e CDF, do gerador ao destino.</p>
+          <svg viewBox="0 0 48 48" class="etapa__ico" aria-hidden="true"><path d="M24 42s12-11 12-20a12 12 0 0 0-24 0c0 9 12 20 12 20z"/><circle cx="24" cy="22" r="4"/></svg></li>
+        <li class="etapa etapa--5 reveal"><span class="etapa__n">5</span><h3>Indicadores</h3><p>Painel com coleta, reciclagem e alertas da IA para a empresa.</p>
+          <svg viewBox="0 0 48 48" class="etapa__ico" aria-hidden="true"><path d="M8 40h32M14 34V26M22 34V16M30 34V22M38 34V12"/></svg></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. DADOS: grade de "capas" com os números -->
+  <section class="sec sec--escura sec--colada" id="dados">
+    <div class="container">
+      <h2 class="titulo titulo--suave reveal">O que os dados mostram</h2>
+      <p class="texto texto--centro reveal">Não há dado público do descarte de macacões no Brasil. Por isso montamos uma base própria com 8 empresas, 12 meses e 144 lotes, a partir de dados públicos de fabricantes.</p>
+      <div class="capas">
+        <figure class="capa capa--a reveal"><div><strong data-count="46" data-suf=" t">0</strong><span>em 12 meses</span></div><figcaption>Gerados no ano</figcaption></figure>
+        <figure class="capa capa--b reveal"><div><strong data-count="25.2" data-dec="1" data-suf=" t">0</strong><span>em 12 meses</span></div><figcaption>Coletados</figcaption></figure>
+        <figure class="capa capa--c reveal"><div><strong data-count="12.5" data-dec="1" data-suf=" t">0</strong><span>em 12 meses</span></div><figcaption>Reciclados</figcaption></figure>
+        <figure class="capa capa--d reveal"><div><strong data-count="99.3" data-dec="1" data-suf="%">0</strong><span>144 lotes</span></div><figcaption>Lotes rastreados</figcaption></figure>
+      </div>
+      <div class="dados2">
+        <div class="cenarios setores reveal">
+          <h3>O setor define o quanto pode ser reciclado</h3>
+          <div class="slegenda"><span><i class="s-el"></i>Elegível para reciclagem</span><span><i class="s-ct"></i>Contaminado</span></div>
+          <div id="setores-barras"></div>
+          <p><b>O setor define tudo.</b> Eletrônicos, farmacêutico e alimentos contaminam pouco e são os primeiros clientes. Hospital e agro passam de 85%: entram pelo controle, não pela reciclagem.</p>
+        </div>
+        <div class="cenarios reveal">
+          <h3>Cenários de 1 ano</h3>
+          <div class="barra"><span>Sem programa</span><i style="--v:0%"></i><em>0 t</em></div>
+          <div class="barra"><span>Conservador</span><i style="--v:37%"></i><em>6,4 t</em></div>
+          <div class="barra barra--destaque"><span>Esperado</span><i style="--v:67%"></i><em>11,6 t</em></div>
+          <div class="barra"><span>Otimista</span><i style="--v:100%"></i><em>17,3 t</em></div>
+          <p>As alavancas são a adesão das empresas e a separação correta na origem.</p>
+        </div>
+      </div>
+      <div class="centro reveal"><a href="#painel" class="pill pill--contorno pill--abrir">Ver o painel de indicadores <span class="seta" aria-hidden="true">↓</span></a>
+        <p class="dica">6 lotes acenderam o alerta da IA. Abra o painel e veja quais.</p></div>
+    </div>
+  </section>
+
+  </div>
+
+  <!-- FASE 2: abre no botão "Ver o painel" (etapas.js) -->
+  <div class="fase" id="fase-2">
+  <!-- 8. PAINEL DE INDICADORES (mesmo painel do site v1: painel.js + painel-dados.js) -->
+  <section class="sec sec--escura painel" id="painel">
+    <div class="container">
+      <h2 class="titulo titulo--suave reveal">Painel de indicadores</h2>
+      <p class="texto texto--centro reveal">O que a empresa acompanha todo mês, do macacão gerado ao reciclado.</p>
+      <ul class="pchips reveal"><li><b>8</b> empresas</li><li><b>8</b> setores</li><li><b>12</b> meses</li><li><b>144</b> lotes</li></ul>
+
+      <div class="pfiltros" role="group" aria-label="Filtros do painel">
+        <label class="pfiltro">Setor
+          <select id="p-setor"><option value="">Todos os setores</option></select>
+        </label>
+        <div class="pfiltro">Período
+          <div class="pseg" id="p-periodo">
+            <button type="button" data-ini="1" data-fim="12" aria-pressed="true">Ano</button>
+            <button type="button" data-ini="1" data-fim="3" aria-pressed="false">1º tri</button>
+            <button type="button" data-ini="4" data-fim="6" aria-pressed="false">2º tri</button>
+            <button type="button" data-ini="7" data-fim="9" aria-pressed="false">3º tri</button>
+            <button type="button" data-ini="10" data-fim="12" aria-pressed="false">4º tri</button>
+          </div>
+        </div>
+        <button type="button" class="plimpar" id="p-limpar" hidden>Limpar filtros</button>
+      </div>
+
+      <div class="ptiles" id="p-tiles" aria-live="polite"></div>
+
+      <div class="pgrid">
+        <article class="pcard pcard--larga">
+          <header><h3>Do gerado ao reciclado, mês a mês</h3><p>toneladas por mês</p></header>
+          <div class="plegenda" id="p-legenda"></div>
+          <div class="pchart" id="p-linhas"></div>
+          <details class="ptabela"><summary>Ver dados em tabela</summary><div id="p-tab-mensal"></div></details>
+        </article>
+        <article class="pcard">
+          <header><h3>Aproveitamento por setor</h3><p>reciclado ÷ coletado · clique para filtrar</p></header>
+          <div class="pbarras" id="p-setores"></div>
+        </article>
+      </div>
+
+      <article class="pcard palertas">
+        <header><h3>Lotes com alerta de rastreio</h3><p>peso divergente acima de 10%, certificado de destinação depois de 60 dias ou sem certificado</p></header>
+        <div id="p-alertas"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 9. CHAMADA FINAL + FORMULÁRIO (emenda com o rodapé em degradê) -->
+  <section class="final" id="contato">
+    <div class="container final__in">
+      <h2 class="final__titulo reveal">Leve a YBY para a sua fábrica</h2>
+      <p class="final__texto reveal">Começamos por um diagnóstico do volume e do tipo de EPI usado em cada unidade.</p>
+      <form class="form reveal" id="form">
+        <label>Nome<input id="f-nome" name="nome" required></label>
+        <label>Empresa<input id="f-empresa" name="empresa" required></label>
+        <label>Setor
+          <select id="f-setor" name="setor"><option>Farmacêutico</option><option>Alimentos</option><option>Eletrônicos</option><option>Químico</option><option>Hospitalar</option><option>Outro</option></select>
+        </label>
+        <label>E-mail<input id="f-email" type="email" name="email" required></label>
+        <button class="pill pill--claro" type="submit">Quero um ponto de coleta</button>
+        <p class="form__ok" hidden>Recebido! Este é um site de demonstração: nenhum dado foi enviado.</p>
+      </form>
+    </div>
+  </section>
+  </div>
+</main>
+
+<footer class="rodape">
+  <div class="container rodape__in">
+    <img src="img/yby-logo-claro.png" alt="YBY Soluções Sustentáveis" class="rodape__logo">
+    <div class="rodape__txt">
+      <p class="rodape__lema">Transformando desafios ambientais em soluções sustentáveis.</p>
+      <p class="mini">Grupo GP3: Wesley Mendonça · Alexandre Silva · Amanda Silva · Giovanni Souza · Yuri Fideles · Lucas Alves</p>
+      <p class="mini">Empresa fictícia criada para o TCC do curso Análise de Dados e IA para Impacto Socioambiental do Instituto Percorre, 2026. Números de impacto são projeções.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Menu do celular
+const toggle = document.querySelector('.nav__toggle');
+const links = document.querySelector('.nav__links');
+toggle.addEventListener('click', () => {
+  const aberto = links.classList.toggle('aberto');
+  toggle.setAttribute('aria-expanded', aberto);
+});
+links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('aberto')));
+
+// Modo de captura (?print): mostra tudo pronto, sem animação, para os prints da apresentação
+const PRINT = location.search.includes('print');
+if (PRINT) document.documentElement.classList.add('print');
+
+// Contador animado dos números
+function contar(el) {
+  const alvo = parseFloat(el.dataset.count), dec = parseInt(el.dataset.dec || 0), suf = el.dataset.suf || '';
+  if (PRINT) { el.textContent = alvo.toLocaleString('pt-BR', {minimumFractionDigits: dec, maximumFractionDigits: dec}) + suf; return; }
+  const ini = performance.now(), dur = 1400;
+  const passo = (t) => {
+    const p = Math.min((t - ini) / dur, 1), v = alvo * (1 - Math.pow(1 - p, 3));
+    el.textContent = v.toLocaleString('pt-BR', {minimumFractionDigits: dec, maximumFractionDigits: dec}) + suf;
+    if (p < 1) requestAnimationFrame(passo);
+  };
+  requestAnimationFrame(passo);
+}
+
+// Entrada dos blocos ao rolar a página
+const obs = new IntersectionObserver((entradas) => {
+  entradas.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('on');
+    e.target.querySelectorAll('[data-count]').forEach(contar);
+    obs.unobserve(e.target);
+  });
+}, {threshold: 0.2});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Formulário de demonstração (nada é enviado)
+document.getElementById('form').addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  ev.target.querySelector('.form__ok').hidden = false;
+  ev.target.querySelector('button').disabled = true;
+});
+
+</script>
+<script>
+// Gerado por gerar_dados_site.py a partir da base da Frente 4. Não editar à mão.
+const PAINEL_LOTES = [{"l":"L0001","m":1,"c":"Cliente A","s":"Farmacêutico","uf":"SP","g":428.6,"co":120.6,"re":122.3,"ct":19.2,"rc":86.2,"cdf":1,"d":9},{"l":"L0002","m":1,"c":"Cliente A","s":"Farmacêutico","uf":"SP","g":428.6,"co":120.6,"re":120.8,"ct":16.2,"rc":88.7,"cdf":1,"d":6},{"l":"L0003","m":2,"c":"Cliente A","s":"Farmacêutico","uf":"SP","g":428.6,"co":147.9,"re":149.9,"ct":20.7,"rc":108.1,"cdf":1,"d":8},{"l":"L0004","m":2,"c":"Cliente A","s":"Farmacêutico","uf":"SP","g":428.6,"co":147.9,"re":150.4,"ct":22.3,"rc":106.8,"cdf":1,"d":23},{"l":"L0005","m":3,"c":"Cliente A","s":"Farmacêutico","uf":"SP","g":464.2,"co":172.1,"re":169.6,"ct":26.6,"rc":123.7,"cdf":1,"d":22},{"l":"L0006","m":3,"c":"Cliente A","s":"Farmacêutico","uf":"SP","g":464.2,"co":172.1,"re":171.6,"ct":25.7,"rc":124.4,"cdf":1,"d":21},{"l":"L0007","m":4,"c":"Cliente A","s":"Farmacêutico","uf":"SP","g":455.7,"co":213.4,"re":212.1,"ct":31.6,"rc":154.5,"cdf":1,"d":20},{"l":"L0008","m":4,"c":"Cliente A","s":"Farmacêutico","uf":"SP","g":455.7,"co":213.4,"re":214.6,"ct":33.4,"rc":153.0,"cdf":1,"d":8},{"l":"L0009","m":5,"c":"Cliente A","s":"Farmacêutico","uf":"SP","g":495.0,"co":244.7,"re":243.2,"ct":43.0,"rc":171.4,"cdf":1,"d":13},{"l":"L0010","m":5,"c":"Cliente A","s":"Farmacêutico","uf":"SP","g":495.0,"co":244.7,"re":246.9,"ct":34.3,"rc":178.8,"cdf":1,"d":11},{"l":"L0011","m":6,"c":"Cliente A","s":"Farmacêutico","uf":"SP","g":517.5,"co":271.0,"re":267.7,"ct":37.9,"rc":198.1,"cdf":1,"d":16},{"l":"L0012","m":6,"c":"Cliente A","s":"Farmacêutico","uf":"SP","g":517.5,"co":271.0,"re":273.2,"ct":43.1,"rc":193.8,"cdf":1,"d":18},{"l":"L0013","m":7,"c":"Cliente A","s":"Farmacêutico","uf":"SP","g":468.9,"co":272.3,"re":273.2,"ct":41.2,"rc":196.4,"cdf":1,"d":9},{"l":"L0014","m":7,"c":"Cliente A","s":"Farmacêutico","uf":"SP","g":468.9,"co":272.3,"re":275.1,"ct":41.6,"rc":196.1,"cdf":1,"d":18},{"l":"L0015","m":8,"c":"Cliente A","s":"Farmacêutico","uf":"SP","g":473.3,"co":297.7,"re":291.2,"ct":46.9,"rc":213.2,"cdf":1,"d":10},{"l":"L0016","m":8,"c":"Cliente A","s":"Farmacêutico","uf":"SP","g":473.3,"co":297.7,"re":294.8,"ct":43.0,"rc":216.5,"cdf":1,"d":20},{"l":"L0017","m":9,"c":"Cliente A","s":"Farmacêutico","uf":"SP","g":447.4,"co":323.5,"re":328.2,"ct":45.2,"rc":236.6,"cdf":1,"d":22},{"l":"L0018","m":9,"c":"Cliente A","s":"Farmacêutico","uf":"SP","g":447.4,"co":323.5,"re":324.3,"ct":47.2,"rc":234.8,"cdf":1,"d":16},{"l":"L0019","m":10,"c":"Cliente A","s":"Farmacêutico","uf":"SP","g":448.2,"co":331.4,"re":329.7,"ct":52.9,"rc":236.7,"cdf":1,"d":11},{"l":"L0020","m":10,"c":"Cliente A","s":"Farmacêutico","uf":"SP","g":448.2,"co":331.4,"re":330.4,"ct":53.1,"rc":236.5,"cdf":1,"d":13},{"l":"L0021","m":11,"c":"Cliente A","s":"Farmacêutico","uf":"SP","g":395.2,"co":278.0,"re":280.0,"ct":38.6,"rc":203.4,"cdf":1,"d":23},{"l":"L0022","m":11,"c":"Cliente A","s":"Farmacêutico","uf":"SP","g":395.2,"co":278.0,"re":276.2,"ct":44.0,"rc":198.9,"cdf":1,"d":10},{"l":"L0023","m":12,"c":"Cliente A","s":"Farmacêutico","uf":"SP","g":420.6,"co":349.1,"re":351.5,"ct":51.1,"rc":253.3,"cdf":1,"d":11},{"l":"L0024","m":12,"c":"Cliente A","s":"Farmacêutico","uf":"SP","g":420.6,"co":349.1,"re":347.1,"ct":50.8,"rc":253.5,"cdf":1,"d":8},{"l":"L0025","m":1,"c":"Cliente B","s":"Alimentos","uf":"PR","g":223.3,"co":68.9,"re":69.0,"ct":6.6,"rc":53.0,"cdf":1,"d":23},{"l":"L0026","m":1,"c":"Cliente B","s":"Alimentos","uf":"PR","g":223.3,"co":68.9,"re":69.6,"ct":7.1,"rc":52.5,"cdf":1,"d":8},{"l":"L0027","m":2,"c":"Cliente B","s":"Alimentos","uf":"PR","g":243.7,"co":82.1,"re":80.0,"ct":8.2,"rc":62.8,"cdf":1,"d":24},{"l":"L0028","m":2,"c":"Cliente B","s":"Alimentos","uf":"PR","g":243.7,"co":82.1,"re":80.8,"ct":7.3,"rc":63.5,"cdf":1,"d":6},{"l":"L0029","m":3,"c":"Cliente B","s":"Alimentos","uf":"PR","g":260.3,"co":96.2,"re":98.1,"ct":9.3,"rc":73.8,"cdf":1,"d":10},{"l":"L0030","m":3,"c":"Cliente B","s":"Alimentos","uf":"PR","g":260.3,"co":96.2,"re":94.9,"ct":10.2,"rc":73.1,"cdf":1,"d":20},{"l":"L0031","m":4,"c":"Cliente B","s":"Alimentos","uf":"PR","g":262.6,"co":108.1,"re":109.4,"ct":10.5,"rc":82.9,"cdf":1,"d":19},{"l":"L0032","m":4,"c":"Cliente B","s":"Alimentos","uf":"PR","g":262.6,"co":108.1,"re":108.5,"ct":11.2,"rc":82.4,"cdf":1,"d":9},{"l":"L0033","m":5,"c":"Cliente B","s":"Alimentos","uf":"PR","g":264.7,"co":116.5,"re":115.6,"ct":11.7,"rc":89.1,"cdf":1,"d":18},{"l":"L0034","m":5,"c":"Cliente B","s":"Alimentos","uf":"PR","g":264.7,"co":116.5,"re":119.3,"ct":11.7,"rc":89.1,"cdf":1,"d":13},{"l":"L0035","m":6,"c":"Cliente B","s":"Alimentos","uf":"PR","g":272.3,"co":134.7,"re":135.2,"ct":13.7,"rc":102.9,"cdf":1,"d":8},{"l":"L0036","m":6,"c":"Cliente B","s":"Alimentos","uf":"PR","g":272.3,"co":134.7,"re":135.5,"ct":14.4,"rc":102.3,"cdf":1,"d":14},{"l":"L0037","m":7,"c":"Cliente B","s":"Alimentos","uf":"PR","g":292.8,"co":155.7,"re":153.6,"ct":14.8,"rc":119.8,"cdf":1,"d":24},{"l":"L0038","m":7,"c":"Cliente B","s":"Alimentos","uf":"PR","g":292.8,"co":155.7,"re":157.2,"ct":13.9,"rc":120.6,"cdf":1,"d":16},{"l":"L0039","m":8,"c":"Cliente B","s":"Alimentos","uf":"PR","g":262.4,"co":147.9,"re":148.6,"ct":13.6,"rc":114.2,"cdf":1,"d":6},{"l":"L0040","m":8,"c":"Cliente B","s":"Alimentos","uf":"PR","g":262.4,"co":147.9,"re":154.4,"ct":17.2,"rc":111.1,"cdf":1,"d":6},{"l":"L0041","m":9,"c":"Cliente B","s":"Alimentos","uf":"PR","g":260.4,"co":162.6,"re":163.2,"ct":13.5,"rc":126.7,"cdf":1,"d":24},{"l":"L0042","m":9,"c":"Cliente B","s":"Alimentos","uf":"PR","g":260.4,"co":162.6,"re":161.1,"ct":15.7,"rc":124.8,"cdf":1,"d":11},{"l":"L0043","m":10,"c":"Cliente B","s":"Alimentos","uf":"PR","g":243.2,"co":183.5,"re":183.1,"ct":18.6,"rc":140.2,"cdf":1,"d":11},{"l":"L0044","m":10,"c":"Cliente B","s":"Alimentos","uf":"PR","g":243.2,"co":183.5,"re":182.2,"ct":15.9,"rc":142.5,"cdf":1,"d":16},{"l":"L0045","m":11,"c":"Cliente B","s":"Alimentos","uf":"PR","g":236.8,"co":197.7,"re":200.6,"ct":20.0,"rc":151.0,"cdf":1,"d":17},{"l":"L0046","m":11,"c":"Cliente B","s":"Alimentos","uf":"PR","g":236.8,"co":197.7,"re":194.8,"ct":17.9,"rc":152.8,"cdf":1,"d":23},{"l":"L0047","m":12,"c":"Cliente B","s":"Alimentos","uf":"PR","g":226.2,"co":204.1,"re":126.5,"ct":19.1,"rc":157.3,"cdf":1,"d":24},{"l":"L0048","m":12,"c":"Cliente B","s":"Alimentos","uf":"PR","g":226.2,"co":204.1,"re":205.3,"ct":21.9,"rc":154.8,"cdf":1,"d":11},{"l":"L0049","m":1,"c":"Cliente C","s":"Químico","uf":"SP","g":209.4,"co":62.7,"re":63.1,"ct":41.6,"rc":17.9,"cdf":1,"d":15},{"l":"L0050","m":2,"c":"Cliente C","s":"Químico","uf":"SP","g":204.4,"co":65.2,"re":66.7,"ct":46.3,"rc":16.1,"cdf":1,"d":5},{"l":"L0051","m":3,"c":"Cliente C","s":"Químico","uf":"SP","g":228.6,"co":88.7,"re":90.5,"ct":63.5,"rc":21.4,"cdf":1,"d":5},{"l":"L0052","m":4,"c":"Cliente C","s":"Químico","uf":"SP","g":231.0,"co":107.5,"re":110.0,"ct":77.8,"rc":25.2,"cdf":1,"d":20},{"l":"L0053","m":5,"c":"Cliente C","s":"Químico","uf":"SP","g":244.7,"co":109.3,"re":112.0,"ct":68.1,"rc":35.0,"cdf":1,"d":6},{"l":"L0054","m":6,"c":"Cliente C","s":"Químico","uf":"SP","g":242.7,"co":125.1,"re":123.0,"ct":97.8,"rc":23.2,"cdf":1,"d":21},{"l":"L0055","m":7,"c":"Cliente C","s":"Químico","uf":"SP","g":231.7,"co":137.8,"re":137.8,"ct":93.4,"rc":37.7,"cdf":1,"d":13},{"l":"L0056","m":8,"c":"Cliente C","s":"Químico","uf":"SP","g":239.9,"co":160.8,"re":162.3,"ct":113.4,"rc":40.3,"cdf":1,"d":7},{"l":"L0057","m":9,"c":"Cliente C","s":"Químico","uf":"SP","g":203.6,"co":134.7,"re":132.2,"ct":87.9,"rc":39.8,"cdf":1,"d":13},{"l":"L0058","m":10,"c":"Cliente C","s":"Químico","uf":"SP","g":214.1,"co":160.2,"re":160.2,"ct":100.2,"rc":51.0,"cdf":1,"d":8},{"l":"L0059","m":11,"c":"Cliente C","s":"Químico","uf":"SP","g":206.0,"co":152.4,"re":153.6,"ct":115.2,"rc":31.6,"cdf":1,"d":11},{"l":"L0060","m":12,"c":"Cliente C","s":"Químico","uf":"SP","g":207.0,"co":158.7,"re":159.3,"ct":109.1,"rc":42.2,"cdf":1,"d":24},{"l":"L0061","m":1,"c":"Cliente D","s":"Hospitalar","uf":"RJ","g":532.4,"co":149.3,"re":149.8,"ct":127.8,"rc":18.3,"cdf":1,"d":5},{"l":"L0062","m":1,"c":"Cliente D","s":"Hospitalar","uf":"RJ","g":532.4,"co":149.3,"re":147.4,"ct":146.0,"rc":2.8,"cdf":1,"d":24},{"l":"L0063","m":2,"c":"Cliente D","s":"Hospitalar","uf":"RJ","g":536.5,"co":169.1,"re":169.9,"ct":136.9,"rc":27.3,"cdf":1,"d":18},{"l":"L0064","m":2,"c":"Cliente D","s":"Hospitalar","uf":"RJ","g":536.5,"co":169.1,"re":167.4,"ct":135.3,"rc":28.7,"cdf":1,"d":7},{"l":"L0065","m":3,"c":"Cliente D","s":"Hospitalar","uf":"RJ","g":506.1,"co":195.9,"re":194.4,"ct":152.4,"rc":37.0,"cdf":1,"d":7},{"l":"L0066","m":3,"c":"Cliente D","s":"Hospitalar","uf":"RJ","g":506.1,"co":195.9,"re":195.6,"ct":181.5,"rc":12.3,"cdf":1,"d":12},{"l":"L0067","m":4,"c":"Cliente D","s":"Hospitalar","uf":"RJ","g":537.9,"co":214.0,"re":209.9,"ct":212.9,"rc":0.9,"cdf":1,"d":24},{"l":"L0068","m":4,"c":"Cliente D","s":"Hospitalar","uf":"RJ","g":537.9,"co":214.0,"re":223.4,"ct":208.7,"rc":4.6,"cdf":1,"d":74},{"l":"L0069","m":5,"c":"Cliente D","s":"Hospitalar","uf":"RJ","g":570.8,"co":268.9,"re":275.9,"ct":234.8,"rc":29.0,"cdf":1,"d":11},{"l":"L0070","m":5,"c":"Cliente D","s":"Hospitalar","uf":"RJ","g":570.8,"co":268.9,"re":272.1,"ct":224.1,"rc":38.1,"cdf":1,"d":11},{"l":"L0071","m":6,"c":"Cliente D","s":"Hospitalar","uf":"RJ","g":625.7,"co":322.5,"re":315.8,"ct":271.2,"rc":43.6,"cdf":1,"d":15},{"l":"L0072","m":6,"c":"Cliente D","s":"Hospitalar","uf":"RJ","g":625.7,"co":322.5,"re":323.6,"ct":268.2,"rc":46.1,"cdf":1,"d":5},{"l":"L0073","m":7,"c":"Cliente D","s":"Hospitalar","uf":"RJ","g":589.4,"co":347.1,"re":348.0,"ct":319.0,"rc":23.9,"cdf":1,"d":21},{"l":"L0074","m":7,"c":"Cliente D","s":"Hospitalar","uf":"RJ","g":589.4,"co":347.1,"re":347.1,"ct":296.3,"rc":43.2,"cdf":1,"d":11},{"l":"L0075","m":8,"c":"Cliente D","s":"Hospitalar","uf":"RJ","g":568.4,"co":358.1,"re":369.3,"ct":302.0,"rc":47.7,"cdf":0,"d":120},{"l":"L0076","m":8,"c":"Cliente D","s":"Hospitalar","uf":"RJ","g":568.4,"co":358.1,"re":354.0,"ct":313.7,"rc":37.7,"cdf":1,"d":16},{"l":"L0077","m":9,"c":"Cliente D","s":"Hospitalar","uf":"RJ","g":535.5,"co":380.7,"re":383.5,"ct":330.4,"rc":42.8,"cdf":1,"d":18},{"l":"L0078","m":9,"c":"Cliente D","s":"Hospitalar","uf":"RJ","g":535.5,"co":380.7,"re":383.3,"ct":347.6,"rc":28.1,"cdf":1,"d":6},{"l":"L0079","m":10,"c":"Cliente D","s":"Hospitalar","uf":"RJ","g":514.1,"co":354.2,"re":354.5,"ct":307.4,"rc":39.8,"cdf":1,"d":17},{"l":"L0080","m":10,"c":"Cliente D","s":"Hospitalar","uf":"RJ","g":514.1,"co":354.2,"re":352.9,"ct":298.6,"rc":47.3,"cdf":1,"d":20},{"l":"L0081","m":11,"c":"Cliente D","s":"Hospitalar","uf":"RJ","g":531.7,"co":436.6,"re":435.1,"ct":294.9,"rc":120.5,"cdf":1,"d":18},{"l":"L0082","m":11,"c":"Cliente D","s":"Hospitalar","uf":"RJ","g":531.7,"co":436.6,"re":434.2,"ct":379.9,"rc":48.2,"cdf":1,"d":17},{"l":"L0083","m":12,"c":"Cliente D","s":"Hospitalar","uf":"RJ","g":475.8,"co":388.1,"re":379.2,"ct":375.5,"rc":10.7,"cdf":1,"d":15},{"l":"L0084","m":12,"c":"Cliente D","s":"Hospitalar","uf":"RJ","g":475.8,"co":388.1,"re":387.8,"ct":321.3,"rc":56.9,"cdf":1,"d":12},{"l":"L0085","m":1,"c":"Cliente E","s":"Pintura automotiva","uf":"MG","g":150.0,"co":44.1,"re":44.5,"ct":24.3,"rc":16.8,"cdf":1,"d":22},{"l":"L0086","m":2,"c":"Cliente E","s":"Pintura automotiva","uf":"MG","g":172.9,"co":61.3,"re":61.7,"ct":34.9,"rc":22.4,"cdf":1,"d":14},{"l":"L0087","m":3,"c":"Cliente E","s":"Pintura automotiva","uf":"MG","g":177.1,"co":68.0,"re":67.3,"ct":34.2,"rc":28.8,"cdf":1,"d":8},{"l":"L0088","m":4,"c":"Cliente E","s":"Pintura automotiva","uf":"MG","g":166.5,"co":76.1,"re":77.4,"ct":37.4,"rc":32.8,"cdf":1,"d":19},{"l":"L0089","m":5,"c":"Cliente E","s":"Pintura automotiva","uf":"MG","g":188.7,"co":100.9,"re":98.5,"ct":53.4,"rc":40.4,"cdf":1,"d":19},{"l":"L0090","m":6,"c":"Cliente E","s":"Pintura automotiva","uf":"MG","g":172.9,"co":88.4,"re":89.2,"ct":49.5,"rc":33.0,"cdf":1,"d":7},{"l":"L0091","m":7,"c":"Cliente E","s":"Pintura automotiva","uf":"MG","g":175.5,"co":94.4,"re":92.7,"ct":47.3,"rc":40.0,"cdf":1,"d":6},{"l":"L0092","m":8,"c":"Cliente E","s":"Pintura automotiva","uf":"MG","g":179.7,"co":118.8,"re":114.7,"ct":62.3,"rc":48.0,"cdf":1,"d":6},{"l":"L0093","m":9,"c":"Cliente E","s":"Pintura automotiva","uf":"MG","g":172.7,"co":115.1,"re":117.9,"ct":59.5,"rc":47.3,"cdf":1,"d":9},{"l":"L0094","m":10,"c":"Cliente E","s":"Pintura automotiva","uf":"MG","g":158.5,"co":116.4,"re":118.9,"ct":50.8,"rc":55.7,"cdf":1,"d":16},{"l":"L0095","m":11,"c":"Cliente E","s":"Pintura automotiva","uf":"MG","g":161.2,"co":127.8,"re":129.4,"ct":61.0,"rc":56.8,"cdf":1,"d":19},{"l":"L0096","m":12,"c":"Cliente E","s":"Pintura automotiva","uf":"MG","g":158.3,"co":128.4,"re":126.8,"ct":65.6,"rc":53.4,"cdf":1,"d":11},{"l":"L0097","m":1,"c":"Cliente F","s":"Laboratório","uf":"SP","g":157.1,"co":46.7,"re":47.4,"ct":19.3,"rc":23.3,"cdf":1,"d":16},{"l":"L0098","m":2,"c":"Cliente F","s":"Laboratório","uf":"SP","g":162.3,"co":61.0,"re":60.3,"ct":23.0,"rc":32.4,"cdf":1,"d":13},{"l":"L0099","m":3,"c":"Cliente F","s":"Laboratório","uf":"SP","g":171.8,"co":70.6,"re":95.3,"ct":28.3,"rc":36.0,"cdf":1,"d":5},{"l":"L0100","m":4,"c":"Cliente F","s":"Laboratório","uf":"SP","g":184.4,"co":83.1,"re":82.9,"ct":39.4,"rc":37.1,"cdf":1,"d":19},{"l":"L0101","m":5,"c":"Cliente F","s":"Laboratório","uf":"SP","g":163.7,"co":86.4,"re":86.6,"ct":33.3,"rc":45.2,"cdf":1,"d":6},{"l":"L0102","m":6,"c":"Cliente F","s":"Laboratório","uf":"SP","g":169.0,"co":82.4,"re":81.4,"ct":28.7,"rc":45.6,"cdf":1,"d":14},{"l":"L0103","m":7,"c":"Cliente F","s":"Laboratório","uf":"SP","g":185.9,"co":109.8,"re":107.5,"ct":44.9,"rc":55.2,"cdf":1,"d":12},{"l":"L0104","m":8,"c":"Cliente F","s":"Laboratório","uf":"SP","g":177.4,"co":106.6,"re":107.7,"ct":44.2,"rc":53.0,"cdf":1,"d":24},{"l":"L0105","m":9,"c":"Cliente F","s":"Laboratório","uf":"SP","g":171.3,"co":118.8,"re":119.8,"ct":48.4,"rc":59.9,"cdf":1,"d":9},{"l":"L0106","m":10,"c":"Cliente F","s":"Laboratório","uf":"SP","g":161.8,"co":116.1,"re":115.4,"ct":49.5,"rc":56.6,"cdf":1,"d":9},{"l":"L0107","m":11,"c":"Cliente F","s":"Laboratório","uf":"SP","g":162.4,"co":120.6,"re":122.1,"ct":47.8,"rc":61.9,"cdf":1,"d":21},{"l":"L0108","m":12,"c":"Cliente F","s":"Laboratório","uf":"SP","g":146.3,"co":106.7,"re":105.6,"ct":34.7,"rc":61.2,"cdf":1,"d":17},{"l":"L0109","m":1,"c":"Cliente G","s":"Eletrônicos (sala limpa)","uf":"AM","g":292.0,"co":86.1,"re":87.5,"ct":4.4,"rc":69.5,"cdf":1,"d":21},{"l":"L0110","m":1,"c":"Cliente G","s":"Eletrônicos (sala limpa)","uf":"AM","g":292.0,"co":86.1,"re":60.3,"ct":4.3,"rc":69.5,"cdf":1,"d":21},{"l":"L0111","m":2,"c":"Cliente G","s":"Eletrônicos (sala limpa)","uf":"AM","g":291.6,"co":95.7,"re":93.6,"ct":4.6,"rc":77.5,"cdf":1,"d":6},{"l":"L0112","m":2,"c":"Cliente G","s":"Eletrônicos (sala limpa)","uf":"AM","g":291.6,"co":95.7,"re":96.8,"ct":4.6,"rc":77.4,"cdf":1,"d":8},{"l":"L0113","m":3,"c":"Cliente G","s":"Eletrônicos (sala limpa)","uf":"AM","g":328.4,"co":117.7,"re":115.9,"ct":6.1,"rc":94.9,"cdf":1,"d":5},{"l":"L0114","m":3,"c":"Cliente G","s":"Eletrônicos (sala limpa)","uf":"AM","g":328.4,"co":117.7,"re":114.5,"ct":5.8,"rc":95.1,"cdf":1,"d":5},{"l":"L0115","m":4,"c":"Cliente G","s":"Eletrônicos (sala limpa)","uf":"AM","g":329.1,"co":138.4,"re":136.2,"ct":6.6,"rc":112.0,"cdf":1,"d":16},{"l":"L0116","m":4,"c":"Cliente G","s":"Eletrônicos (sala limpa)","uf":"AM","g":329.1,"co":138.4,"re":138.0,"ct":7.2,"rc":111.5,"cdf":1,"d":14},{"l":"L0117","m":5,"c":"Cliente G","s":"Eletrônicos (sala limpa)","uf":"AM","g":328.7,"co":161.8,"re":161.0,"ct":8.9,"rc":129.9,"cdf":1,"d":13},{"l":"L0118","m":5,"c":"Cliente G","s":"Eletrônicos (sala limpa)","uf":"AM","g":328.7,"co":161.8,"re":161.0,"ct":8.8,"rc":130.1,"cdf":1,"d":16},{"l":"L0119","m":6,"c":"Cliente G","s":"Eletrônicos (sala limpa)","uf":"AM","g":344.8,"co":186.0,"re":187.0,"ct":9.2,"rc":150.3,"cdf":1,"d":23},{"l":"L0120","m":6,"c":"Cliente G","s":"Eletrônicos (sala limpa)","uf":"AM","g":344.8,"co":186.0,"re":186.2,"ct":10.8,"rc":148.9,"cdf":1,"d":14},{"l":"L0121","m":7,"c":"Cliente G","s":"Eletrônicos (sala limpa)","uf":"AM","g":325.9,"co":198.7,"re":199.7,"ct":9.3,"rc":161.0,"cdf":1,"d":13},{"l":"L0122","m":7,"c":"Cliente G","s":"Eletrônicos (sala limpa)","uf":"AM","g":325.9,"co":198.7,"re":196.2,"ct":10.2,"rc":160.3,"cdf":1,"d":17},{"l":"L0123","m":8,"c":"Cliente G","s":"Eletrônicos (sala limpa)","uf":"AM","g":289.5,"co":156.7,"re":155.6,"ct":7.1,"rc":127.1,"cdf":1,"d":91},{"l":"L0124","m":8,"c":"Cliente G","s":"Eletrônicos (sala limpa)","uf":"AM","g":289.5,"co":156.7,"re":159.3,"ct":9.0,"rc":125.5,"cdf":1,"d":13},{"l":"L0125","m":9,"c":"Cliente G","s":"Eletrônicos (sala limpa)","uf":"AM","g":287.9,"co":195.0,"re":194.2,"ct":9.4,"rc":157.7,"cdf":1,"d":16},{"l":"L0126","m":9,"c":"Cliente G","s":"Eletrônicos (sala limpa)","uf":"AM","g":287.9,"co":195.0,"re":194.0,"ct":10.2,"rc":157.1,"cdf":1,"d":18},{"l":"L0127","m":10,"c":"Cliente G","s":"Eletrônicos (sala limpa)","uf":"AM","g":305.7,"co":201.9,"re":209.8,"ct":10.1,"rc":163.1,"cdf":1,"d":24},{"l":"L0128","m":10,"c":"Cliente G","s":"Eletrônicos (sala limpa)","uf":"AM","g":305.7,"co":201.9,"re":202.2,"ct":11.3,"rc":162.1,"cdf":1,"d":15},{"l":"L0129","m":11,"c":"Cliente G","s":"Eletrônicos (sala limpa)","uf":"AM","g":289.6,"co":217.8,"re":215.2,"ct":10.7,"rc":176.0,"cdf":1,"d":9},{"l":"L0130","m":11,"c":"Cliente G","s":"Eletrônicos (sala limpa)","uf":"AM","g":289.6,"co":217.8,"re":220.0,"ct":10.1,"rc":176.5,"cdf":1,"d":11},{"l":"L0131","m":12,"c":"Cliente G","s":"Eletrônicos (sala limpa)","uf":"AM","g":293.3,"co":239.8,"re":241.4,"ct":11.7,"rc":193.9,"cdf":1,"d":14},{"l":"L0132","m":12,"c":"Cliente G","s":"Eletrônicos (sala limpa)","uf":"AM","g":293.3,"co":239.8,"re":233.2,"ct":12.9,"rc":192.9,"cdf":1,"d":8},{"l":"L0133","m":1,"c":"Cliente H","s":"Agro (defensivos)","uf":"MT","g":138.4,"co":36.6,"re":37.3,"ct":29.0,"rc":6.5,"cdf":1,"d":19},{"l":"L0134","m":2,"c":"Cliente H","s":"Agro (defensivos)","uf":"MT","g":139.9,"co":44.0,"re":43.6,"ct":30.2,"rc":11.7,"cdf":1,"d":8},{"l":"L0135","m":3,"c":"Cliente H","s":"Agro (defensivos)","uf":"MT","g":169.5,"co":68.0,"re":68.5,"ct":58.4,"rc":8.1,"cdf":1,"d":7},{"l":"L0136","m":4,"c":"Cliente H","s":"Agro (defensivos)","uf":"MT","g":154.9,"co":68.0,"re":68.8,"ct":60.8,"rc":6.1,"cdf":1,"d":19},{"l":"L0137","m":5,"c":"Cliente H","s":"Agro (defensivos)","uf":"MT","g":164.5,"co":82.4,"re":83.5,"ct":70.1,"rc":10.5,"cdf":1,"d":23},{"l":"L0138","m":6,"c":"Cliente H","s":"Agro (defensivos)","uf":"MT","g":155.4,"co":77.6,"re":77.3,"ct":77.3,"rc":0.3,"cdf":1,"d":24},{"l":"L0139","m":7,"c":"Cliente H","s":"Agro (defensivos)","uf":"MT","g":173.0,"co":96.5,"re":96.7,"ct":96.5,"rc":0.0,"cdf":1,"d":5},{"l":"L0140","m":8,"c":"Cliente H","s":"Agro (defensivos)","uf":"MT","g":169.6,"co":102.5,"re":101.8,"ct":85.3,"rc":14.6,"cdf":1,"d":13},{"l":"L0141","m":9,"c":"Cliente H","s":"Agro (defensivos)","uf":"MT","g":154.6,"co":93.0,"re":92.2,"ct":87.9,"rc":4.3,"cdf":1,"d":24},{"l":"L0142","m":10,"c":"Cliente H","s":"Agro (defensivos)","uf":"MT","g":127.8,"co":86.3,"re":85.3,"ct":67.2,"rc":16.2,"cdf":1,"d":16},{"l":"L0143","m":11,"c":"Cliente H","s":"Agro (defensivos)","uf":"MT","g":142.5,"co":106.3,"re":106.1,"ct":93.8,"rc":10.7,"cdf":1,"d":17},{"l":"L0144","m":12,"c":"Cliente H","s":"Agro (defensivos)","uf":"MT","g":132.1,"co":110.2,"re":110.8,"ct":104.4,"rc":4.9,"cdf":1,"d":6}];
+
+</script>
+<script>
+// Ajustes de exibição do painel no v2, aplicados antes de ../site/painel.js rodar.
+// 1) Nomes de setor sem parênteses (a base guarda "Eletrônicos (sala limpa)" e "Agro (defensivos)").
+const PAINEL_NOMES = { 'Eletrônicos (sala limpa)': 'Eletrônicos', 'Agro (defensivos)': 'Agro' };
+PAINEL_LOTES.forEach((x) => { if (PAINEL_NOMES[x.s]) x.s = PAINEL_NOMES[x.s]; });
+// 2) Empresas reais citadas como referência de cada setor nos lotes com alerta
+//    (só exemplo de porte e setor: nenhum lote da base é dessas empresas).
+const PAINEL_REFERENCIAS = {
+  'Eletrônicos': 'Samsung e LG',
+  'Hospitalar': "Rede D'Or",
+  'Alimentos': 'BRF',
+  'Laboratório': 'Grupo Fleury',
+  'Farmacêutico': 'EMS e Eurofarma',
+  'Químico': 'Braskem',
+  'Pintura automotiva': 'Stellantis',
+  'Agro': 'Bayer e Syngenta',
+};
+
+</script>
+<script>
+// Painel de indicadores (seção #painel). Dados: PAINEL_LOTES, em painel-dados.js.
+(function () {
+  if (typeof PAINEL_LOTES === 'undefined') return;
+  const L = PAINEL_LOTES;
+  const COR = { gerado: '#A04A2A', coletado: '#BF8A1E', reciclado: '#3A8A5C' };
+  const SERIES = [
+    { k: 'g', nome: 'Gerado', cor: COR.gerado },
+    { k: 'co', nome: 'Coletado', cor: COR.coletado },
+    { k: 'rc', nome: 'Reciclado', cor: COR.reciclado },
+  ];
+  const KG_MACACAO = 0.18; // DuPont: cerca de 180 g por macacão
+  const MESES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+  const st = { setor: '', ini: 1, fim: 12 };
+  // referências reais por setor (opcional, definidas pela página em PAINEL_REFERENCIAS)
+  const REF = typeof PAINEL_REFERENCIAS !== 'undefined' ? PAINEL_REFERENCIAS : null;
+
+  // ---------- utilidades ----------
+  const $ = (id) => document.getElementById(id);
+  const nf = (v, d = 0) => v.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const pct = (v, d = 1) => nf(v * 100, d) + '%';
+  const soma = (arr, k) => arr.reduce((s, x) => s + x[k], 0);
+  const el = (tag, attrs = {}, html = '') => {
+    const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const a in attrs) e.setAttribute(a, attrs[a]);
+    if (html) e.innerHTML = html;
+    return e;
+  };
+  const doSetor = () => L.filter((x) => !st.setor || x.s === st.setor);
+  const noPeriodo = (arr) => arr.filter((x) => x.m >= st.ini && x.m <= st.fim);
+  const porMes = (arr) => MESES.map((m) => {
+    const a = arr.filter((x) => x.m === m);
+    return { m, g: soma(a, 'g'), co: soma(a, 'co'), rc: soma(a, 'rc'), ct: soma(a, 'ct'), n: a.length, cdf: soma(a, 'cdf') };
+  });
+
+  // tooltip compartilhado
+  const tip = document.createElement('div');
+  tip.className = 'ptip'; tip.hidden = true; document.body.appendChild(tip);
+  function mostrarTip(html, x, y) {
+    tip.innerHTML = html; tip.hidden = false;
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    let left = x + 14, top = y - h - 12;
+    if (left + w > window.innerWidth - 8) left = x - w - 14;
+    if (top < 8) top = y + 16;
+    tip.style.left = left + 'px'; tip.style.top = top + 'px';
+  }
+  const esconderTip = () => { tip.hidden = true; };
+
+  // ---------- filtros ----------
+  const setores = [...new Set(L.map((x) => x.s))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  const sel = $('p-setor');
+  setores.forEach((s) => {
+    const c = L.find((x) => x.s === s);
+    sel.insertAdjacentHTML('beforeend', `<option value="${s}">${REF ? s : `${s} (${c.c})`}</option>`);
+  });
+  sel.addEventListener('change', () => { st.setor = sel.value; render(); });
+  const segBtns = [...$('p-periodo').querySelectorAll('button')];
+  segBtns.forEach((b) => b.addEventListener('click', () => {
+    st.ini = +b.dataset.ini; st.fim = +b.dataset.fim; render();
+  }));
+  $('p-limpar').addEventListener('click', () => { st.setor = ''; st.ini = 1; st.fim = 12; render(); });
+
+  // ---------- KPIs ----------
+  function sparkline(vals, hiIni, hiFim) {
+    const W = 120, H = 32, p = 4;
+    const max = Math.max(...vals), min = 0; // base zero: não exagera oscilações pequenas
+    const x = (i) => p + (i * (W - 2 * p)) / (vals.length - 1);
+    const y = (v) => H - p - ((v - min) / (max - min || 1)) * (H - 2 * p);
+    const pts = vals.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`);
+    const real = pts.slice(hiIni - 1, hiFim).join(' ');
+    const last = hiFim - 1;
+    return `<svg class="pspark" viewBox="0 0 ${W} ${H}" aria-hidden="true">
+      <polyline points="${pts.join(' ')}" fill="none" stroke="#D8C7A8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <polyline points="${real}" fill="none" stroke="#604638" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="${x(last)}" cy="${y(vals[last])}" r="3.5" fill="#604638" stroke="#FFFDF8" stroke-width="2"/></svg>`;
+  }
+  function delta(v, bomSubir, txt) {
+    if (Math.abs(v) < 0.0005) return `<span class="pdelta">= ${txt}</span>`;
+    const sobe = v > 0, bom = sobe === bomSubir;
+    return `<span class="pdelta ${bom ? 'pdelta--bom' : 'pdelta--ruim'}"><b aria-hidden="true">${sobe ? '▲' : '▼'}</b> ${sobe ? '+' : '−'}${nf(Math.abs(v) * 100, 1)} p.p. ${txt}</span>`;
+  }
+  function renderTiles(mes, lotes) {
+    const r = mes.slice(st.ini - 1, st.fim);
+    const G = soma(r, 'g'), CO = soma(r, 'co'), RC = soma(r, 'rc'), CT = soma(r, 'ct');
+    const n = lotes.length, comCdf = soma(lotes, 'cdf');
+    const prazo = lotes.filter((x) => x.cdf).reduce((s, x, _, a) => s + x.d / a.length, 0);
+    const f = mes[st.ini - 1], u = mes[st.fim - 1];
+    const tx = (a, b) => (b ? a / b : 0);
+    const txt = st.ini === st.fim ? '' : `do mês ${st.ini} ao ${st.fim}`;
+    const serie = (fn) => mes.map(fn);
+    const tiles = [
+      { rot: 'Material reciclado', val: nf(RC / 1000, 1) + ' t', sub: `≈ ${nf(RC / KG_MACACAO / 1000, 0)} mil macacões fora do aterro`, sp: serie((m) => m.rc) },
+      { rot: 'Taxa de coleta', val: pct(tx(CO, G)), sub: delta(tx(u.co, u.g) - tx(f.co, f.g), true, txt), info: 'coletado ÷ gerado', sp: serie((m) => tx(m.co, m.g)) },
+      { rot: 'Taxa de reciclagem', val: pct(tx(RC, G)), sub: delta(tx(u.rc, u.g) - tx(f.rc, f.g), true, txt), info: 'reciclado ÷ gerado', sp: serie((m) => tx(m.rc, m.g)) },
+      { rot: 'Contaminação', val: pct(tx(CT, CO)), sub: delta(tx(u.ct, u.co) - tx(f.ct, f.co), false, txt), info: 'contaminado ÷ coletado', sp: serie((m) => tx(m.ct, m.co)) },
+      { rot: 'Lotes rastreados', val: pct(tx(comCdf, n)), sub: `${comCdf} de ${n} lotes com CDF · prazo médio ${nf(prazo, 0)} dias`, info: 'com certificado de destinação', sp: serie((m) => tx(m.cdf, m.n)) },
+    ];
+    $('p-tiles').innerHTML = tiles.map((t, i) => `
+      <div class="ptile${i === 0 ? ' ptile--hero' : ''}">
+        <span class="ptile__rot">${t.rot}${t.info ? `<small>${t.info}</small>` : ''}</span>
+        <strong class="ptile__val">${t.val}</strong>
+        <span class="ptile__sub">${t.sub}</span>
+        ${sparkline(t.sp, st.ini, st.fim)}
+      </div>`).join('');
+  }
+
+  // ---------- gráfico de linhas ----------
+  $('p-legenda').innerHTML = SERIES.map((s) => `<span><i style="background:${s.cor}"></i>${s.nome}</span>`).join('');
+  function renderLinhas(mes) {
+    const box = $('p-linhas');
+    const W = Math.max(box.clientWidth, 300), H = W < 520 ? 240 : 290;
+    const m = { t: 14, r: W < 520 ? 76 : 84, b: 30, l: 36 };
+    const iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const maxV = Math.max(...mes.map((x) => x.g)) / 1000;
+    const passo = maxV > 8 ? 2 : maxV > 3 ? 1 : maxV > 1.2 ? 0.5 : 0.2;
+    const top = Math.ceil(maxV / passo) * passo || 1;
+    const x = (i) => m.l + (i * iw) / 11;
+    const y = (v) => m.t + ih - (v / 1000 / top) * ih;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img',
+      'aria-label': 'Toneladas geradas, coletadas e recicladas por mês' });
+    if (!(st.ini === 1 && st.fim === 12)) {
+      const x0 = Math.max(m.l, x(st.ini - 1) - iw / 22), x1 = Math.min(x(11) + 6, x(st.fim - 1) + iw / 22);
+      svg.appendChild(el('rect', { x: x0, y: m.t, width: x1 - x0, height: ih, fill: '#EEE8DC', rx: 6 }));
+    }
+    for (let v = 0; v <= top + 1e-9; v += passo) {
+      const yy = m.t + ih - (v / top) * ih;
+      svg.appendChild(el('line', { x1: m.l, x2: W - m.r, y1: yy, y2: yy, stroke: v === 0 ? '#C9BBA3' : '#EDE5D7', 'stroke-width': 1 }));
+      svg.appendChild(el('text', { x: m.l - 8, y: yy + 4, 'text-anchor': 'end', class: 'pax' }, nf(v, passo < 1 ? 1 : 0)));
+    }
+    MESES.forEach((mm, i) => {
+      if (W < 520 && i % 2 === 1) return;
+      svg.appendChild(el('text', { x: x(i), y: H - 8, 'text-anchor': 'middle', class: 'pax' }, `M${mm}`));
+    });
+    const rotY = [];
+    SERIES.forEach((s) => {
+      const pts = mes.map((d, i) => `${x(i).toFixed(1)},${y(d[s.k]).toFixed(1)}`).join(' ');
+      svg.appendChild(el('polyline', { points: pts, fill: 'none', stroke: s.cor, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+      const ult = mes[11];
+      svg.appendChild(el('circle', { cx: x(11), cy: y(ult[s.k]), r: 4, fill: s.cor, stroke: '#FFFDF8', 'stroke-width': 2 }));
+      rotY.push({ s, y: y(ult[s.k]), v: ult[s.k] });
+    });
+    // rótulos no fim das linhas (afasta se colidirem)
+    rotY.sort((a, b) => a.y - b.y);
+    for (let i = 1; i < rotY.length; i++) if (rotY[i].y - rotY[i - 1].y < 26) rotY[i].y = rotY[i - 1].y + 26;
+    rotY.forEach((r) => {
+      svg.appendChild(el('text', { x: x(11) + 10, y: r.y - 1, class: 'pfim' }, r.s.nome));
+      svg.appendChild(el('text', { x: x(11) + 10, y: r.y + 12, class: 'pfim pfim--v' }, nf(r.v / 1000, 1) + ' t'));
+    });
+    // camada de hover: linha guia + pontos
+    const guia = el('line', { y1: m.t, y2: m.t + ih, stroke: '#96745B', 'stroke-width': 1, visibility: 'hidden' });
+    svg.appendChild(guia);
+    const dots = SERIES.map((s) => { const c = el('circle', { r: 4.5, fill: s.cor, stroke: '#FFFDF8', 'stroke-width': 2, visibility: 'hidden' }); svg.appendChild(c); return c; });
+    const hit = el('rect', { x: m.l - 10, y: 0, width: iw + 20, height: H, fill: 'transparent' });
+    svg.appendChild(hit);
+    const mover = (ev) => {
+      const r = svg.getBoundingClientRect();
+      const px = (ev.clientX - r.left) * (W / r.width);
+      const i = Math.max(0, Math.min(11, Math.round(((px - m.l) / iw) * 11)));
+      const d = mes[i];
+      guia.setAttribute('x1', x(i)); guia.setAttribute('x2', x(i)); guia.setAttribute('visibility', 'visible');
+      SERIES.forEach((s, j) => { dots[j].setAttribute('cx', x(i)); dots[j].setAttribute('cy', y(d[s.k])); dots[j].setAttribute('visibility', 'visible'); });
+      mostrarTip(`<b>Mês ${d.m}</b>` + SERIES.map((s) => `<span><i style="background:${s.cor}"></i>${s.nome}<em>${nf(d[s.k] / 1000, 2)} t</em></span>`).join('')
+        + `<span class="ptip__rod">Coleta ${pct(d.g ? d.co / d.g : 0)} · reciclagem ${pct(d.g ? d.rc / d.g : 0)}</span>`, ev.clientX, ev.clientY);
+    };
+    hit.addEventListener('pointermove', mover);
+    hit.addEventListener('pointerdown', mover);
+    hit.addEventListener('pointerleave', () => { guia.setAttribute('visibility', 'hidden'); dots.forEach((c) => c.setAttribute('visibility', 'hidden')); esconderTip(); });
+    box.replaceChildren(svg);
+
+    $('p-tab-mensal').innerHTML = `<table><thead><tr><th>Mês</th>${SERIES.map((s) => `<th>${s.nome}</th>`).join('')}<th>Coleta</th><th>Reciclagem</th></tr></thead><tbody>`
+      + mes.map((d) => `<tr${d.m >= st.ini && d.m <= st.fim ? '' : ' class="fora"'}><td>${d.m}</td>${SERIES.map((s) => `<td>${nf(d[s.k] / 1000, 2)} t</td>`).join('')}<td>${pct(d.g ? d.co / d.g : 0)}</td><td>${pct(d.g ? d.rc / d.g : 0)}</td></tr>`).join('')
+      + '</tbody></table>';
+  }
+
+  // ---------- barras por setor ----------
+  function renderSetores() {
+    const per = noPeriodo(L);
+    const dados = setores.map((s) => {
+      const a = per.filter((x) => x.s === s);
+      const co = soma(a, 'co'), rc = soma(a, 'rc'), ct = soma(a, 'ct');
+      return { s, co, rc, ct, ap: co ? rc / co : 0, cont: co ? ct / co : 0 };
+    }).sort((a, b) => b.ap - a.ap);
+    const max = Math.max(...dados.map((d) => d.ap)) || 1;
+    const box = $('p-setores');
+    box.innerHTML = dados.map((d) => `
+      <button type="button" class="pbar${st.setor && st.setor !== d.s ? ' pbar--apagada' : ''}${st.setor === d.s ? ' pbar--ativa' : ''}" data-s="${d.s}" aria-pressed="${st.setor === d.s}"
+        aria-label="${d.s}: aproveitamento ${pct(d.ap, 0)}, contaminação ${pct(d.cont, 0)}">
+        <span class="pbar__nome">${d.s}</span>
+        <span class="pbar__trilho"><i style="width:${(d.ap / max) * 100}%"></i></span>
+        <span class="pbar__val">${pct(d.ap, 0)}</span>
+      </button>`).join('');
+    box.querySelectorAll('.pbar').forEach((b, i) => {
+      const d = dados[i];
+      b.addEventListener('click', () => { st.setor = st.setor === d.s ? '' : d.s; render(); });
+      b.addEventListener('pointermove', (ev) => mostrarTip(`<b>${d.s}</b>`
+        + `<span>Coletado<em>${nf(d.co / 1000, 2)} t</em></span><span>Reciclado<em>${nf(d.rc / 1000, 2)} t</em></span>`
+        + `<span>Contaminado<em>${pct(d.cont, 0)}</em></span>`, ev.clientX, ev.clientY));
+      b.addEventListener('pointerleave', esconderTip);
+    });
+  }
+
+  // ---------- alertas ----------
+  function renderAlertas(lotes) {
+    const al = lotes.map((x) => {
+      const div = (x.re - x.co) / x.co;
+      const mot = [];
+      let crit = false;
+      if (!x.cdf) { mot.push(`Sem CDF após ${x.d} dias`); crit = true; }
+      else if (x.d > 60) mot.push(`CDF emitido em ${x.d} dias`);
+      if (Math.abs(div) > 0.10) { mot.push(`Peso recebido ${nf(Math.abs(div) * 100, 0)}% ${div < 0 ? 'menor' : 'maior'} que o coletado`); crit = crit || div < 0; }
+      return mot.length ? { x, mot, crit } : null;
+    }).filter(Boolean).sort((a, b) => (b.crit - a.crit) || (a.x.m - b.x.m));
+    const box = $('p-alertas');
+    if (!al.length) { box.innerHTML = '<p class="pvazio">Nenhum lote com alerta neste filtro.</p>'; return; }
+    box.innerHTML = `<table class="ptab"><thead><tr><th>Status</th><th>Lote</th><th>Mês</th><th>${REF ? 'Setor' : 'Empresa'}</th><th>Motivo</th></tr></thead><tbody>`
+      + al.map((a) => `<tr><td data-r="Status"><span class="pstatus ${a.crit ? 'pstatus--crit' : 'pstatus--aten'}"><b aria-hidden="true">${a.crit ? '✕' : '!'}</b>${a.crit ? 'Crítico' : 'Atenção'}</span></td>`
+        + `<td data-r="Lote">${a.x.l}</td><td data-r="Mês">${a.x.m}</td><td data-r="${REF ? 'Setor' : 'Empresa'}">${REF ? `${a.x.s}${REF[a.x.s] ? `<small class="pref">Referência: ${REF[a.x.s]}</small>` : ''}` : `${a.x.c} · ${a.x.s}`}</td><td data-r="Motivo">${a.mot.join(' · ')}</td></tr>`).join('')
+      + '</tbody></table>';
+  }
+
+  // ---------- tudo ----------
+  function render() {
+    sel.value = st.setor;
+    segBtns.forEach((b) => b.setAttribute('aria-pressed', +b.dataset.ini === st.ini && +b.dataset.fim === st.fim));
+    $('p-limpar').hidden = !st.setor && st.ini === 1 && st.fim === 12;
+    const base = doSetor();
+    const mes = porMes(base);
+    const lotes = noPeriodo(base);
+    renderTiles(mes, lotes);
+    renderLinhas(mes);
+    renderSetores();
+    renderAlertas(lotes);
+  }
+  render();
+  let tm;
+  new ResizeObserver(() => { clearTimeout(tm); tm = setTimeout(() => renderLinhas(porMes(doSetor())), 120); }).observe($('p-linhas'));
+})();
+
+</script>
+<script>
+// Card "O setor define o quanto pode ser reciclado" (seção Dados do v2): barra 100% por setor,
+// elegível x contaminado, calculada da mesma base do painel (PAINEL_LOTES).
+(function () {
+  const box = document.getElementById('setores-barras');
+  if (!box || typeof PAINEL_LOTES === 'undefined') return;
+  const por = {};
+  PAINEL_LOTES.forEach((x) => {
+    const s = (por[x.s] = por[x.s] || { co: 0, ct: 0 });
+    s.co += x.co; s.ct += x.ct;
+  });
+  const nf = (v, d = 0) => v.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const linhas = Object.entries(por).map(([s, v]) => ({ s, co: v.co, el: (v.co - v.ct) / v.co }))
+    .sort((a, b) => b.el - a.el);
+  box.innerHTML = linhas.map((d) => {
+    const el = Math.round(d.el * 100), ct = 100 - el;
+    const txt = `${d.s}: ${el}% elegível e ${ct}% contaminado, de ${nf(d.co / 1000, 1)} t coletadas no ano`;
+    return `<div class="sbarra" title="${txt}" aria-label="${txt}" role="img">
+      <span class="sbarra__nome">${d.s}</span>
+      <span class="sbarra__trilho"><i class="s-el" style="--w:${el}%"></i><i class="s-ct" style="--w:${ct}%"></i></span>
+      <em>${el}%</em></div>`;
+  }).join('');
+})();
+
+</script>
+<script>
+// Abre a LP aos poucos. Cada <div class="fase"> começa fechada; a fase seguinte à última aberta
+// aparece só como "espiada" (um pedaço desfocado). Qualquer link para um ponto dentro de uma fase
+// fechada abre as fases até ela e rola até lá. No modo ?print tudo já vem aberto.
+(function () {
+  const fases = [...document.querySelectorAll('.fase')];
+  if (!fases.length) return;
+  let abertas = 0;
+
+  function aplicar() {
+    fases.forEach((f, i) => {
+      const aberta = i < abertas, espiar = i === abertas;
+      f.classList.toggle('aberta', aberta);
+      f.classList.toggle('espiar', espiar);
+      f.inert = !aberta;
+      f.setAttribute('aria-hidden', aberta ? 'false' : 'true');
+    });
+  }
+
+  function abrirAte(alvo) {
+    const f = alvo.closest('.fase');
+    if (!f) return false;
+    const i = fases.indexOf(f);
+    if (i < abertas) return false;
+    abertas = i + 1;
+    aplicar();
+    fases[i].classList.add('chegando');
+    setTimeout(() => fases[i].classList.remove('chegando'), 900);
+    return true;
+  }
+
+  document.addEventListener('click', (ev) => {
+    const a = ev.target.closest('a[href^="#"]');
+    if (!a) return;
+    const alvo = document.querySelector(a.getAttribute('href'));
+    if (!alvo || !alvo.closest('.fase')) return;
+    if (abrirAte(alvo)) {
+      ev.preventDefault();
+      requestAnimationFrame(() => requestAnimationFrame(() => alvo.scrollIntoView({ behavior: 'smooth', block: 'start' })));
+    }
+  });
+
+  const PRINT = location.search.includes('print');
+  if (PRINT) abertas = fases.length;
+  aplicar();
+  let inicial = null;
+  try { inicial = location.hash && document.querySelector(location.hash); } catch (e) {}
+  if (inicial && abrirAte(inicial)) requestAnimationFrame(() => inicial.scrollIntoView({ block: 'start' }));
+})();
+
+</script>

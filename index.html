@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YBY Soluções Sustentáveis · Logística reversa inteligente de EPIs</title>
+<meta name="description" content="A YBY estrutura a logística reversa de EPIs descartáveis: coleta, triagem, reciclagem e rastreabilidade com dados e IA. Projeto acadêmico.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../site/painel.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav" id="topo">
+  <div class="container nav__in">
+    <a href="#inicio" class="nav__logo"><img src="img/yby-logo-claro.png" alt="YBY Soluções Sustentáveis"></a>
+    <button class="nav__toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav class="nav__links">
+      <a href="#problema">Problema</a>
+      <a href="#solucao">Solução</a>
+      <a href="#dados">Dados</a>
+      <a href="#painel">Painel</a>
+      <a href="#contato" class="pill pill--claro">Quero um ponto de coleta</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- 1. HERO: frase grande, centralizada -->
+  <section class="hero" id="inicio">
+    <div class="container hero__in">
+      <span class="hero__tag reveal">Logística reversa inteligente de EPIs</span>
+      <h1 class="reveal">Macacão usado não precisa virar aterro.</h1>
+      <p class="hero__sub reveal">A YBY organiza a coleta, a triagem e a reciclagem de EPIs descartáveis nas indústrias, com cada lote rastreado e medido por dados e IA.</p>
+      <div class="hero__cta reveal">
+        <a href="#contato" class="pill pill--claro">Quero um ponto de coleta</a>
+        <a href="#dados" class="pill pill--contorno">Ver os dados</a>
+      </div>
+    </div>
+    <div class="container">
+      <div class="hero__kpis reveal">
+        <div><strong data-count="11.6" data-dec="1" data-suf=" t">0</strong><span>por ano fora do aterro</span></div>
+        <div><strong data-count="64" data-suf=" mil">0</strong><span>macacões reciclados por ano</span></div>
+        <div><strong data-count="99.3" data-dec="1" data-suf="%">0</strong><span>dos lotes rastreados<small>144 lotes em 12 meses</small></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PROBLEMA: texto à esquerda, círculo gráfico à direita -->
+  <section class="sec sec--clara" id="problema">
+    <div class="container duas">
+      <div class="reveal">
+        <h2 class="titulo titulo--escuro">O problema</h2>
+        <p class="texto">Indústrias de vários setores usam milhares de macacões de proteção descartáveis por mês. Depois do uso, quase todos viram lixo.</p>
+        <ul class="fatos">
+          <li><b>180 g</b><span>pesa, em média, um macacão descartável. Somados, viram toneladas por mês em uma única fábrica.</span><small>Fonte: fichas técnicas de fabricantes</small></li>
+          <li><b>Nenhum programa</b><span>de reciclagem para esses macacões no Brasil. Lá fora, ele já existe.</span><small>Fonte: levantamento do grupo</small></li>
+          <li><b>Contaminado</b><span>não pode ser reciclado. Sem separar na origem, tudo vai junto para o aterro ou para a incineração.</span><small>Fonte: ABNT NBR 10004</small></li>
+        </ul>
+      </div>
+      <div class="orbita reveal" aria-hidden="true">
+        <svg viewBox="0 0 400 400" class="orbita__svg">
+          <circle cx="200" cy="200" r="186" fill="#D8C7A8"/>
+          <circle cx="200" cy="200" r="186" fill="none" stroke="#C2A17B" stroke-width="2" stroke-dasharray="2 9"/>
+          <circle cx="200" cy="200" r="150" fill="#C2A17B"/>
+          <circle cx="200" cy="200" r="132" fill="none" stroke="#EEE8DC" stroke-width="1.5" stroke-dasharray="40 14" opacity=".7"/>
+          <circle cx="200" cy="200" r="112" fill="#96745B"/>
+          <circle cx="200" cy="200" r="78" fill="#604638"/>
+          <g transform="translate(152 116) scale(.8)">
+            <path fill="#FFFDF8" d="M60 8c-12 0-20 9-20 20v6l-14 6c-6 3-9 8-10 14l-6 40c-1 5 3 8 8 8c4 0 6-3 7-6l6-32v76c0 5 4 9 9 9h8c4 0 7-3 7-7v-48h10v48c0 4 3 7 7 7h8c5 0 9-4 9-9v-76l6 32c1 3 3 6 7 6c5 0 9-3 8-8l-6-40c-1-6-4-11-10-14l-14-6v-6c0-11-8-20-20-20z"/>
+            <ellipse cx="60" cy="29" rx="9" ry="10" fill="#604638"/>
+            <path d="M60 44V94" stroke="#C2A17B" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <span class="orbita__selo"><b>180 g</b>por macacão</span>
+        <i class="cf cf1"></i><i class="cf cf2"></i><i class="cf cf3"></i><i class="cf cf4"></i><i class="cf cf5"></i><i class="cf cf6"></i><i class="cf cf7"></i><i class="cf cf8"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. FAIXA EM DEGRADÊ: a proposta em uma frase -->
+  <section class="faixa" id="proposta">
+    <div class="container faixa__in reveal">
+      <img src="img/yby-simbolo.png" alt="" class="faixa__simbolo">
+      <p class="faixa__frase">Cada macacão descartado vira dado: coletado, triado, reciclado e rastreado do gerador ao destino.</p>
+      <p class="faixa__frase">O macacão limpo volta como <em>matéria-prima</em>. O contaminado vai para tratamento licenciado.</p>
+      <a href="#solucao" class="pill pill--claro pill--abrir">Como funciona <span class="seta" aria-hidden="true">↓</span></a>
+      <p class="dica">Do coletor na fábrica ao certificado de destino, em 5 etapas.</p>
+    </div>
+  </section>
+
+  <!-- FASE 1: abre no botão "Como funciona" (etapas.js) -->
+  <div class="fase" id="fase-1">
+  <!-- 4. SOLUÇÃO: cards coloridos, um por etapa -->
+  <section class="sec sec--escura" id="solucao">
+    <div class="container">
+      <h2 class="titulo titulo--suave reveal">Como funciona</h2>
+      <p class="texto texto--centro reveal">Cinco etapas, da fábrica ao destino final, com cada lote registrado.</p>
+      <ol class="etapas">
+        <li class="etapa etapa--1 reveal"><span class="etapa__n">1</span><h3>Coleta</h3><p>Coletores identificados nas unidades e treinamento para o descarte certo.</p>
+          <svg viewBox="0 0 48 48" class="etapa__ico" aria-hidden="true"><path d="M9 14h30M19 14V9h10v5M13 14l2.5 26h17L35 14M21 20v14M27 20v14"/></svg></li>
+        <li class="etapa etapa--2 reveal"><span class="etapa__n">2</span><h3>Triagem</h3><p>Separação entre peça limpa, que pode ser reciclada, e peça contaminada.</p>
+          <svg viewBox="0 0 48 48" class="etapa__ico" aria-hidden="true"><path d="M8 10h32L28 24v12l-8 4V24z"/></svg></li>
+        <li class="etapa etapa--3 reveal"><span class="etapa__n">3</span><h3>Destino</h3><p>Limpa vira palete e madeira plástica. Contaminada vai para tratamento licenciado.</p>
+          <svg viewBox="0 0 48 48" class="etapa__ico" aria-hidden="true"><path d="M38 24a14 14 0 1 1-4.1-9.9"/><path d="M35 7v8h-8"/></svg></li>
+        <li class="etapa etapa--4 reveal"><span class="etapa__n">4</span><h3>Rastreio</h3><p>Cada lote registrado com MTR e CDF, do gerador ao destino.</p>
+          <svg viewBox="0 0 48 48" class="etapa__ico" aria-hidden="true"><path d="M24 42s12-11 12-20a12 12 0 0 0-24 0c0 9 12 20 12 20z"/><circle cx="24" cy="22" r="4"/></svg></li>
+        <li class="etapa etapa--5 reveal"><span class="etapa__n">5</span><h3>Indicadores</h3><p>Painel com coleta, reciclagem e alertas da IA para a empresa.</p>
+          <svg viewBox="0 0 48 48" class="etapa__ico" aria-hidden="true"><path d="M8 40h32M14 34V26M22 34V16M30 34V22M38 34V12"/></svg></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. DADOS: grade de "capas" com os números -->
+  <section class="sec sec--escura sec--colada" id="dados">
+    <div class="container">
+      <h2 class="titulo titulo--suave reveal">O que os dados mostram</h2>
+      <p class="texto texto--centro reveal">Não há dado público do descarte de macacões no Brasil. Por isso montamos uma base própria com 8 empresas, 12 meses e 144 lotes, a partir de dados públicos de fabricantes.</p>
+      <div class="capas">
+        <figure class="capa capa--a reveal"><div><strong data-count="46" data-suf=" t">0</strong><span>em 12 meses</span></div><figcaption>Gerados no ano</figcaption></figure>
+        <figure class="capa capa--b reveal"><div><strong data-count="25.2" data-dec="1" data-suf=" t">0</strong><span>em 12 meses</span></div><figcaption>Coletados</figcaption></figure>
+        <figure class="capa capa--c reveal"><div><strong data-count="12.5" data-dec="1" data-suf=" t">0</strong><span>em 12 meses</span></div><figcaption>Reciclados</figcaption></figure>
+        <figure class="capa capa--d reveal"><div><strong data-count="99.3" data-dec="1" data-suf="%">0</strong><span>144 lotes</span></div><figcaption>Lotes rastreados</figcaption></figure>
+      </div>
+      <div class="dados2">
+        <div class="cenarios setores reveal">
+          <h3>O setor define o quanto pode ser reciclado</h3>
+          <div class="slegenda"><span><i class="s-el"></i>Elegível para reciclagem</span><span><i class="s-ct"></i>Contaminado</span></div>
+          <div id="setores-barras"></div>
+          <p><b>O setor define tudo.</b> Eletrônicos, farmacêutico e alimentos contaminam pouco e são os primeiros clientes. Hospital e agro passam de 85%: entram pelo controle, não pela reciclagem.</p>
+        </div>
+        <div class="cenarios reveal">
+          <h3>Cenários de 1 ano</h3>
+          <div class="barra"><span>Sem programa</span><i style="--v:0%"></i><em>0 t</em></div>
+          <div class="barra"><span>Conservador</span><i style="--v:37%"></i><em>6,4 t</em></div>
+          <div class="barra barra--destaque"><span>Esperado</span><i style="--v:67%"></i><em>11,6 t</em></div>
+          <div class="barra"><span>Otimista</span><i style="--v:100%"></i><em>17,3 t</em></div>
+          <p>As alavancas são a adesão das empresas e a separação correta na origem.</p>
+        </div>
+      </div>
+      <div class="centro reveal"><a href="#painel" class="pill pill--contorno pill--abrir">Ver o painel de indicadores <span class="seta" aria-hidden="true">↓</span></a>
+        <p class="dica">6 lotes acenderam o alerta da IA. Abra o painel e veja quais.</p></div>
+    </div>
+  </section>
+
+  </div>
+
+  <!-- FASE 2: abre no botão "Ver o painel" (etapas.js) -->
+  <div class="fase" id="fase-2">
+  <!-- 8. PAINEL DE INDICADORES (mesmo painel do site v1: painel.js + painel-dados.js) -->
+  <section class="sec sec--escura painel" id="painel">
+    <div class="container">
+      <h2 class="titulo titulo--suave reveal">Painel de indicadores</h2>
+      <p class="texto texto--centro reveal">O que a empresa acompanha todo mês, do macacão gerado ao reciclado.</p>
+      <ul class="pchips reveal"><li><b>8</b> empresas</li><li><b>8</b> setores</li><li><b>12</b> meses</li><li><b>144</b> lotes</li></ul>
+
+      <div class="pfiltros" role="group" aria-label="Filtros do painel">
+        <label class="pfiltro">Setor
+          <select id="p-setor"><option value="">Todos os setores</option></select>
+        </label>
+        <div class="pfiltro">Período
+          <div class="pseg" id="p-periodo">
+            <button type="button" data-ini="1" data-fim="12" aria-pressed="true">Ano</button>
+            <button type="button" data-ini="1" data-fim="3" aria-pressed="false">1º tri</button>
+            <button type="button" data-ini="4" data-fim="6" aria-pressed="false">2º tri</button>
+            <button type="button" data-ini="7" data-fim="9" aria-pressed="false">3º tri</button>
+            <button type="button" data-ini="10" data-fim="12" aria-pressed="false">4º tri</button>
+          </div>
+        </div>
+        <button type="button" class="plimpar" id="p-limpar" hidden>Limpar filtros</button>
+      </div>
+
+      <div class="ptiles" id="p-tiles" aria-live="polite"></div>
+
+      <div class="pgrid">
+        <article class="pcard pcard--larga">
+          <header><h3>Do gerado ao reciclado, mês a mês</h3><p>toneladas por mês</p></header>
+          <div class="plegenda" id="p-legenda"></div>
+          <div class="pchart" id="p-linhas"></div>
+          <details class="ptabela"><summary>Ver dados em tabela</summary><div id="p-tab-mensal"></div></details>
+        </article>
+        <article class="pcard">
+          <header><h3>Aproveitamento por setor</h3><p>reciclado ÷ coletado · clique para filtrar</p></header>
+          <div class="pbarras" id="p-setores"></div>
+        </article>
+      </div>
+
+      <article class="pcard palertas">
+        <header><h3>Lotes com alerta de rastreio</h3><p>peso divergente acima de 10%, certificado de destinação depois de 60 dias ou sem certificado</p></header>
+        <div id="p-alertas"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 9. CHAMADA FINAL + FORMULÁRIO (emenda com o rodapé em degradê) -->
+  <section class="final" id="contato">
+    <div class="container final__in">
+      <h2 class="final__titulo reveal">Leve a YBY para a sua fábrica</h2>
+      <p class="final__texto reveal">Começamos por um diagnóstico do volume e do tipo de EPI usado em cada unidade.</p>
+      <form class="form reveal" id="form">
+        <label>Nome<input id="f-nome" name="nome" required></label>
+        <label>Empresa<input id="f-empresa" name="empresa" required></label>
+        <label>Setor
+          <select id="f-setor" name="setor"><option>Farmacêutico</option><option>Alimentos</option><option>Eletrônicos</option><option>Químico</option><option>Hospitalar</option><option>Outro</option></select>
+        </label>
+        <label>E-mail<input id="f-email" type="email" name="email" required></label>
+        <button class="pill pill--claro" type="submit">Quero um ponto de coleta</button>
+        <p class="form__ok" hidden>Recebido! Este é um site de demonstração: nenhum dado foi enviado.</p>
+      </form>
+    </div>
+  </section>
+  </div>
+</main>
+
+<footer class="rodape">
+  <div class="container rodape__in">
+    <img src="img/yby-logo-claro.png" alt="YBY Soluções Sustentáveis" class="rodape__logo">
+    <div class="rodape__txt">
+      <p class="rodape__lema">Transformando desafios ambientais em soluções sustentáveis.</p>
+      <p class="mini">Grupo GP3: Wesley Mendonça · Alexandre Silva · Amanda Silva · Giovanni Souza · Yuri Fideles · Lucas Alves</p>
+      <p class="mini">Empresa fictícia criada para o TCC do curso Análise de Dados e IA para Impacto Socioambiental do Instituto Percorre, 2026. Números de impacto são projeções.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../site/script.js"></script>
+<script src="../site/painel-dados.js"></script>
+<script src="referencias.js"></script>
+<script src="../site/painel.js"></script>
+<script src="setores.js"></script>
+<script src="etapas.js"></script>
+</body>
+</html>
